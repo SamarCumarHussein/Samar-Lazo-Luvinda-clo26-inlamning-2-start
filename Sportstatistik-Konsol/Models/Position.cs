@@ -7,8 +7,9 @@ public class Position
 {
     public int Id { get; set; }
     public string Name { get; set; } = "";
+    public bool IsDefault { get; set; } 
 
-    // Du behöver bygga ut detta mer.
+
     // Beställningen kräver att användaren kan lägga till egna positioner,
     // och att "Övrigt" aldrig kan tas bort (önskemål 3).
 }

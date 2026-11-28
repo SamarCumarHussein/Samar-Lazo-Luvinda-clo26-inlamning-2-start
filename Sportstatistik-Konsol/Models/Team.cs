@@ -7,7 +7,6 @@ public class Team
 {
     public int Id { get; set; }
     public string Name { get; set; } = "";
-
-    // Du behöver bygga ut detta mer.
-    // Ett lag har spelare (se Player.TeamId), och beställningen kräver en truppgräns per lag och säsong.
+    public List<Player> Players { get; set; } = new();
+    
 }
