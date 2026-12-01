@@ -1,4 +1,6 @@
 // Startpunkt för Sportstatistik (konsol). Här kopplas alla delar ihop, och sedan startar menyn.
+using Microsoft.EntityFrameworkCore;
+using Sportstatistik.Data;
 using System.Globalization;
 using System.Text;
 using Microsoft.Extensions.Configuration;
@@ -23,7 +25,28 @@ string? connectionString = config["DB_CONNECTION"];
 // Er databasklass ska skapa databasen och seeda exempeldata vid första start, om den är tom.
 // Här passar till exempel mönstret Factory: en klass som väljer och skapar rätt repository
 // utifrån konfigurationen, så att Program.cs inte behöver känna till varje databasklass.
-ILeagueRepository repository = new InMemoryLeagueRepository();
+// Skapar repository som använder SQL Server.
+
+// Kontrollerar att connection string finns.
+if (connectionString == null)
+{
+    throw new Exception("Connection string not found.");
+}
+
+// Skapar kopplingen till SQL Server.
+DbContextOptionsBuilder<SportstatistikContext> options =
+    new DbContextOptionsBuilder<SportstatistikContext>();
+
+options.UseSqlServer(connectionString);
+
+// Skapar databasContexten
+SportstatistikContext context =
+    new SportstatistikContext(options.Options);
+
+// Skapar repository för att hantera databasen
+ILeagueRepository repository =
+    new SqlServerLeagueRepository(context);
+
 
 // De här ska ni bygga. Tills dess visar menyn demodata eller "Inte implementerat ännu".
 IStandingsService standings = new StandingsService();
@@ -49,7 +72,7 @@ new Menu("Sportstatistik", exitLabel: "Avsluta")
     .Add("7", "Ta bort match", matchMenu.DeleteMatch)
     .Add("8", "Lista spelare i ett lag", teamMenu.ListPlayers)
     .Add("9", "Positioner", positionMenu.Run)
-    .Add("10", "Truppgränser", squadLimitMenu.Run)
+    .Add("10","Truppgränser", squadLimitMenu.Run)
     .Run();
 
 Console.WriteLine("Hej då!");

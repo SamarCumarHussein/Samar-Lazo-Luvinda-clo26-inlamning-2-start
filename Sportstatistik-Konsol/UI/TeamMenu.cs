@@ -64,7 +64,7 @@ public class TeamMenu
 
         foreach (Player player in players)
         {
-            Console.WriteLine($"  {$"{player.FirstName} {player.LastName}".Trim()}, {player.Position}");
+            Console.WriteLine($"  {$"{player.FirstName}".Trim()}, {player.Position}");
         }
     }
 
@@ -83,12 +83,7 @@ public class TeamMenu
         {
             TeamId = team.Id,
             Position = position,
-            FirstName = ConsoleInput.ReadRequiredText("Förnamn"),
-            LastName = ConsoleInput.ReadText("Efternamn"),
-            BirthDate = ConsoleInput.ReadDate("Födelsedatum"),
-            HairColor = ConsoleInput.ReadText("Hårfärg"),
-            HeightCm = ConsoleInput.ReadInt("Längd i cm", min: 0, max: 300),
-            Religion = ConsoleInput.ReadText("Religion"),
+            FirstName = ConsoleInput.ReadRequiredText("Förnamn")
         };
 
         _repository.AddPlayer(player);
