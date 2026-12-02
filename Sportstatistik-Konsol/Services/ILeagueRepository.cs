@@ -20,5 +20,11 @@ public interface ILeagueRepository
     void AddMatch(Match match);
     void DeleteMatch(int id);
 
+    // Positioner
+    List<Position> GetAllPositions();
+    Position? GetPosition(int id);
+    void AddPosition(Position position);
+    void DeletePositionAndReassignPlayers(int positionId, string fallbackPositionName);
+
     // Du behöver bygga ut detta mer: metoder för positioner och truppgränser när ni sparar dem i databasen.
 }

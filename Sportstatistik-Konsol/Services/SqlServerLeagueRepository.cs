@@ -88,4 +88,46 @@ public class SqlServerLeagueRepository : ILeagueRepository
             _context.SaveChanges();
         }
     }
+
+    // Hämtar alla positioner.
+    public List<Position> GetAllPositions()
+    {
+        return _context.Positions.ToList();
+    }
+
+    // Hämtar en position med ett visst id.
+    public Position? GetPosition(int id)
+    {
+        return _context.Positions.FirstOrDefault(p => p.Id == id);
+    }
+
+    // Sparar en ny position.
+    public void AddPosition(Position position)
+    {
+        _context.Positions.Add(position);
+        _context.SaveChanges();
+    }
+
+    // Tar bort en position och flyttar spelare med den positionen till "Övrigt".
+    public void DeletePositionAndReassignPlayers(int positionId, string fallbackPositionName)
+    {
+        Position? position = _context.Positions.Find(positionId);
+        if (position == null)
+        {
+            return;
+        }
+
+        List<Player> affectedPlayers = _context.Players
+            .Where(p => p.Position == position.Name)
+            .ToList();
+
+        foreach (Player player in affectedPlayers)
+        {
+            player.Position = fallbackPositionName;
+        }
+
+        _context.Positions.Remove(position);
+        _context.SaveChanges();
+    }
 }
+

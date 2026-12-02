@@ -2,26 +2,88 @@ using Sportstatistik.Models;
 
 namespace Sportstatistik.Services;
 
-/// <summary>
-/// Ska byggas av er. GetAll visar demodata så att sidan går att titta på.
-/// Övriga metoder kastar NotImplementedException, och menyn visar då "Inte implementerat ännu".
-/// </summary>
 public class PositionService : IPositionService
 {
-    // DEMO: en fast lista som inte sparas någonstans. Ersätt med positioner från databasen.
-    // Standardlistan ska alltid finnas: Målvakt, Back, Mittfält, Forward och Övrigt.
-    public List<Position> GetAll() =>
+    private readonly ILeagueRepository _repository;
+    private const string ProtectedPositionName = "Övrigt";
+
+    private static readonly string[] DefaultPositions =
     [
-        new Position { Id = 1, Name = "Målvakt" },
-        new Position { Id = 2, Name = "Back" },
-        new Position { Id = 3, Name = "Mittfält" },
-        new Position { Id = 4, Name = "Forward" },
-        new Position { Id = 5, Name = "Övrigt" },
+        "Målvakt",
+        "Back",
+        "Mittfält",
+        "Forward",
+        "Övrigt"
     ];
 
-    // Tom position ska ge ett tydligt felmeddelande. Kasta ArgumentException, så visar menyn texten.
-    public void Add(string name) => throw new NotImplementedException();
+    public PositionService(ILeagueRepository repository)
+    {
+        _repository = repository;
+        EnsureDefaultPositionsExist();
+    }
 
-    // "Övrigt" får aldrig tas bort, och spelarna med positionen flyttas till "Övrigt" (önskemål 3).
-    public void Delete(int positionId) => throw new NotImplementedException();
+    public List<Position> GetAll()
+    {
+        EnsureDefaultPositionsExist();
+        return _repository.GetAllPositions();
+    }
+
+    public void Add(string name)
+    {
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            throw new ArgumentException("Positionens namn får inte vara tomt.");
+        }
+
+        string trimmedName = name.Trim();
+
+        bool alreadyExists = _repository.GetAllPositions()
+            .Any(p => p.Name.Equals(trimmedName, StringComparison.OrdinalIgnoreCase));
+
+        if (alreadyExists)
+        {
+            throw new ArgumentException($"Positionen \"{trimmedName}\" finns redan.");
+        }
+
+        _repository.AddPosition(new Position
+        {
+            Name = trimmedName,
+            IsDefault = false
+        });
+    }
+
+    public void Delete(int positionId)
+    {
+        Position? position = _repository.GetPosition(positionId);
+        if (position == null)
+        {
+            throw new ArgumentException("Positionen hittades inte.");
+        }
+
+        if (position.Name.Equals(ProtectedPositionName, StringComparison.OrdinalIgnoreCase))
+        {
+            throw new ArgumentException($"Positionen \"{ProtectedPositionName}\" får aldrig tas bort.");
+        }
+
+        EnsureDefaultPositionsExist();
+        _repository.DeletePositionAndReassignPlayers(positionId, ProtectedPositionName);
+    }
+
+    private void EnsureDefaultPositionsExist()
+    {
+        List<Position> existing = _repository.GetAllPositions();
+
+        foreach (string defaultName in DefaultPositions)
+        {
+            bool exists = existing.Any(p => p.Name.Equals(defaultName, StringComparison.OrdinalIgnoreCase));
+            if (!exists)
+            {
+                _repository.AddPosition(new Position
+                {
+                    Name = defaultName,
+                    IsDefault = true
+                });
+            }
+        }
+    }
 }
