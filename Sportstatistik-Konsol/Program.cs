@@ -55,8 +55,10 @@ ISquadLimitService squadLimits = new SquadLimitService(repository);
 IResultFormatter formatter = new ResultFormatter();
 
 var teamMenu = new TeamMenu(repository, positions, squadLimits);
-var matchMenu = new MatchMenu(repository, formatter);
-var standingsMenu = new StandingsMenu(standings, formatter);
+var notifier = new MatchChangeNotifier();
+var logger = new MatchChangeLogger(notifier);
+
+var matchMenu = new MatchMenu(repository, formatter, notifier);var standingsMenu = new StandingsMenu(standings, formatter);
 var positionMenu = new PositionMenu(positions);
 var squadLimitMenu = new SquadLimitMenu(squadLimits, repository);
 

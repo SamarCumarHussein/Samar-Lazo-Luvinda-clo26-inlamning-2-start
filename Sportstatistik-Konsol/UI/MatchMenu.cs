@@ -11,11 +11,16 @@ public class MatchMenu
 {
     private readonly ILeagueRepository _repository;
     private readonly IResultFormatter _formatter;
+    private readonly MatchChangeNotifier _notifier;
 
-    public MatchMenu(ILeagueRepository repository, IResultFormatter formatter)
+    public MatchMenu(
+        ILeagueRepository repository,
+        IResultFormatter formatter,
+        MatchChangeNotifier notifier)
     {
         _repository = repository;
         _formatter = formatter;
+        _notifier = notifier;
     }
 
     public void RegisterMatch()
