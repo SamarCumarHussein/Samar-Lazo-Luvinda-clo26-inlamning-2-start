@@ -116,7 +116,11 @@ public class SqlServerLeagueRepository : ILeagueRepository
         {
             return;
         }
-
+        if (position.IsDefault)
+        {
+            throw new InvalidOperationException(
+                "En standardposition kan inte tas bort.");
+        }
         List<Player> affectedPlayers = _context.Players
             .Where(p => p.Position == position.Name)
             .ToList();

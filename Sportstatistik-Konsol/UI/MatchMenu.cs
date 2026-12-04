@@ -63,6 +63,8 @@ public class MatchMenu
         // anteckning när modellen Match har de fälten.
 
         _repository.AddMatch(match);
+        _notifier.Notify($"Match registrerad: {home.Name} mot {away.Name}");
+
         Console.WriteLine($"Matchen är sparad: {home.Name} mot {away.Name}, {_formatter.FormatResult(match.HomeGoals, match.AwayGoals)}");
     }
 
@@ -100,8 +102,9 @@ public class MatchMenu
             Console.WriteLine("Inget togs bort.");
             return;
         }
-
         _repository.DeleteMatch(match.Id);
+        _notifier.Notify($"Match borttagen: {match.Id}");
+
         Console.WriteLine("Matchen är borttagen.");
     }
 
