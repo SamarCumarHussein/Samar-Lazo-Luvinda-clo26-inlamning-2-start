@@ -43,7 +43,6 @@ Vi använder även designmönstret Observer för att kunna skicka notifieringar 
 | Program.cs | Startar programmet och kopplar ihop delarna |
 
 ## Så kör du projektet
-
 Projektet kräver .NET 10 SDK och Docker Desktop för att köra SQL Server.
 Annars går det inte!
 
@@ -88,105 +87,80 @@ Vi valde även SQL Server eftersom databasen hanterar relationerna mellan projek
 ## UML-klassdiagram
 
 ```mermaid
-classDiagram
-    class Team {
-        int Id
-        string Name
-        List~Player~ Players
-    }
 
-    class Player {
-        int Id
-        int TeamId
-        string Position
-        string FirstName
-    }
+class Team {
+    +int Id
+    +string Name
+    +List~Player~ Players
+}
 
-    class Match {
-        int Id
-        int HomeTeamId
-        Team HomeTeam
-        int AwayTeamId
-        Team AwayTeam
-        int HomeGoals
-        int AwayGoals
-        DateTime MatchDate
-        string Note
-    }
+class Player {
+    +int Id
+    +int TeamId
+    +string Position
+    +string FirstName
+}
 
-    class Position {
-        int Id
-        string Name
-        bool IsDefault
-    }
+class Match {
+    +int Id
+    +int HomeTeamId
+    +int AwayTeamId
+    +int HomeGoals
+    +int AwayGoals
+    +DateTime MatchDate
+    +string Note
+}
 
-    class SquadLimit {
-        int TeamId
-        int Season
-        int MaxPlayers
-    }
+class Position {
+    +int Id
+    +string Name
+    +bool IsDefault
+}
 
-    class ILeagueRepository {
-        <<interface>>
-    }
+class SquadLimit {
+    +int TeamId
+    +int Season
+    +int MaxPlayers
+}
 
-    class SqlServerLeagueRepository
+class StandingRow {
+    +int TeamId
+    +string TeamName
+    +int Played
+    +int Won
+    +int Drawn
+    +int Lost
+    +int GoalsFor
+    +int GoalsAgainst
+    +int GoalDifference
+    +int Points
+}
 
-    class IStandingsService {
-        <<interface>>
-        +GetStandings(int season)
-    }
+Team "1" -- "0..*" Player : består av
+Team "1" -- "0..*" Match : spelar som hemmalag
+Team "1" -- "0..*" Match : spelar som bortalag
+Team "1" -- "0..*" SquadLimit : har spelargräns
+Team "1" -- "0..*" StandingRow : har tabellrad
 
-    class StandingsService {
-        +GetStandings(int season)
-    }
-
-    class MatchChangeNotifier {
-        +MatchChanged event
-        +Notify(string message)
-    }
-
-    class MatchChangeLogger {
-        +MatchChangeLogger(MatchChangeNotifier notifier)
-    }
-
-    Team "1" --> "*" Player : Players
-    Team "1" --> "*" Match : HomeTeam
-    Team "1" --> "*" Match : AwayTeam
-
-    ILeagueRepository <|.. SqlServerLeagueRepository
-    IStandingsService <|.. StandingsService
-
-    StandingsService --> ILeagueRepository
-    MatchChangeNotifier --> MatchChangeLogger : MatchChanged
 ```
-
-Klassdiagrammet visar projektets olika klasser och hur de hänger ihp. 
-Varje klass innehåller egenskaper som beskriver vilken information den lagrar.
-
-`Id` fungerar som Primary Key (primärnyckel) och identifierar varje post unikt. 
-Foreign Keys (främmande nycklar), till exempel `TeamId` i Player och `HomeTeamId` och `AwayTeamId` i Match, kopplar ihop poster i olika tabeller.
-
-Relationerna visar exempelvis att ett lag kan ha flera spelare och matcher. 
-Uppdelningen gör koden tydligare och lättare att underhålla.
 
 ## Refactoring-logg
 
 Här redovisas minst tre förbättringar som har gjorts i projektets kod.
 
-### 1. Separering av databasåtkomst
+### 1.
 
-- **Problem:** Databasåtkomst och övrig logik behöver hållas åtskilda.
+- **Problem:** 
 - **Före:** .
-- **Efter:** Databasåtkomsten hanteras genom `ILeagueRepository` och `SqlServerLeagueRepository`.
-- **Varför blev det bättre?** Det blir lättare att underhålla och ändra databasåtkomsten utan att påverka resten av programmet.
+- **Efter:** 
+- **Varför blev det bättre?** 
 
-### 2. Separering av tabellberäkningar
+### 2. 
 
-- **Problem:** Beräkningar för serietabellen behöver hållas separerade från användargränssnittet.
+- **Problem:** 
 - **Före:** 
-- **Efter:** Beräkningarna hanteras av `StandingsService`.
-- **Varför blev det bättre?** Logiken blir lättare att testa och återanvända.
+- **Efter:** 
+- **Varför blev det bättre?**
 
 ### 3. Separering av matchnotifieringar
 
@@ -200,27 +174,32 @@ Här redovisas minst tre förbättringar som har gjorts i projektets kod.
 | Entitet | Fält | Behålls / tas bort | Motivering |
 |---|---|---|---|
 | Team | Id | Behålls | Identifierar laget |
-| Team | Name | Behålls | Lagrar lagets namn |
-| Team | Players | Behålls | Kopplar laget till dess spelare |
+| Team | Name | Behålls | Lagrar lagets namn, som visas i tabellen och i matchlistan |
+| Team | Players | Behålls | Kopplar laget till dess spelare, så att vi kan räkna spelare mot truppgränsen |
 | Player | Id | Behålls | Identifierar spelaren |
 | Player | TeamId | Behålls | Kopplar spelaren till ett lag |
-| Player | FirstName | Behålls | Lagrar spelarens förnamn |
-| Player | Position | Behålls | Lagrar spelarens position |
+| Player | FirstName | Behålls | Lagrar spelarens förnamn, som visas i spelarlistan |
+| Player | Position | Behålls | Lagrar spelarens position som positionens namn. Vid borttagning av en position flyttas spelarna till "Övrigt" |
+| Player | LastName | Tas bort | Programmet visar bara förnamn, så efternamn behövs inte |
+| Player | BirthDate | Tas bort | Ålder används inte i någon funktion |
+| Player | HairColor | Tas bort | Används inte av programmet |
+| Player | HeightCm | Tas bort | Används inte av programmet |
+| Player | Religion | Tas bort | Används inte av programmet, och är en känslig personuppgift som vi inte ska spara i onödan |
 | Match | Id | Behålls | Identifierar matchen |
 | Match | HomeTeamId | Behålls | Identifierar hemmalaget |
-| Match | HomeTeam | Behålls | Referens till hemmalaget |
+| Match | HomeTeam | Behålls | Referens till hemmalaget, så att lagnamnet kan hämtas utan extra sökning |
 | Match | AwayTeamId | Behålls | Identifierar bortalaget |
-| Match | AwayTeam | Behålls | Referens till bortalaget |
-| Match | HomeGoals | Behålls | Lagrar hemmalagets mål |
-| Match | AwayGoals | Behålls | Lagrar bortalagets mål |
-| Match | MatchDate | Behålls | Anger matchdatum och säsong |
-| Match | Note | Behålls | Möjliggör en valfri kommentar |
+| Match | AwayTeam | Behålls | Referens till bortalaget, så att lagnamnet kan hämtas utan extra sökning |
+| Match | HomeGoals | Behålls | Lagrar hemmalagets mål, som behövs för resultat och tabell |
+| Match | AwayGoals | Behålls | Lagrar bortalagets mål, som behövs för resultat och tabell |
+| Match | MatchDate | Behålls | Anger matchdatum, och året avgör vilken säsong matchen hör till |
+| Match | Note | Behålls | Möjliggör en valfri kommentar till matchen |
 | Position | Id | Behålls | Identifierar positionen |
 | Position | Name | Behålls | Lagrar positionens namn |
-| Position | IsDefault | Behålls | Anger om positionen är en standardposition |
-| SquadLimit | TeamId | Behålls | Identifierar laget |
-| SquadLimit | Season | Behålls | Anger säsongen |
-| SquadLimit | MaxPlayers | Behålls | Anger lagets maximala antal spelare |
+| Position | IsDefault | Behålls | Skiljer standardpositionerna från användarens egna, så att standardpositioner inte kan tas bort |
+| SquadLimit | TeamId | Behålls | Identifierar laget, och är en del av primärnyckeln |
+| SquadLimit | Season | Behålls | Anger säsongen, och är en del av primärnyckeln |
+| SquadLimit | MaxPlayers | Behålls | Anger lagets maximala antal spelare och används för varningarna vid 80 % och 100 % |
 
 ## Designmönster
 
@@ -237,8 +216,7 @@ Vi har inte lagt till fler designmönster eftersom Repository och Observer täck
 
 Granskning och testning:
 
-Vi har inte hittat någon grupp som kan göra en granskning.
-Därför finns det inget att fylla i just nu.
+
 
 ## AI-deklaration
 

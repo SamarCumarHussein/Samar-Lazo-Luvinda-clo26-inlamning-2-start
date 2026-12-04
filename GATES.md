@@ -4,18 +4,18 @@ Gå igenom listan innan ni laddar ner zippen. Alla punkter ska vara ✅.
 
 ## Repo och struktur
 
-- [ ] Ni har forkat repot, och det är er fork som ni arbetar i.
-- [ ] Ni har raderat de elva mallar ni inte använder, både mapparna **och** raderna i `Projekt.slnx`.
-- [ ] `marcusjobb` är inbjuden som medarbetare (Settings → Collaborators i GitHub).
+- [x] Ni har forkat repot, och det är er fork som ni arbetar i.
+- [x] Ni har raderat de elva mallar ni inte använder, både mapparna **och** raderna i `Projekt.slnx`.
+- [x] `marcusjobb` är inbjuden som medarbetare (Settings → Collaborators i GitHub).
 - [ ] `GRUPP.md` är ifylld: gruppnamn, medlemmar, projekt, databas, kanban-länk och gruppregler.
 - [ ] `README.md` är ifylld. Inga `[...]`-platshållare kvar.
 - [ ] `GRANSKNINGSNOTIS.md` är ifylld. Inga `[...]`-platshållare kvar.
 - [ ] Inga rester från Visual Studios mallar: inga `Counter`- eller `Weather`-sidor, och ingen "Welcome"- eller "Privacy"-text som inte hör till ert projekt.
 - [ ] `bin/`, `obj/` och `.vs/` finns **inte** i repot. De står i `.gitignore`.
-- [ ] Inga hemligheter: ingen connectionstring eller lösenord i koden, i README eller i commit-historiken.
+- [x] Inga hemligheter: ingen connectionstring eller lösenord i koden, i README eller i commit-historiken.
 - [ ] Minst tre commits. Varje commit har er egen `user.name` och `user.email`.
 - [ ] Alla i gruppen har committat kod, inte bara dokument.
-- [ ] Historiken är inte omskriven (inga force-push eller squash på `main`).
+- [x] Historiken är inte omskriven (inga force-push eller squash på `main`).
 - [ ] `GRUPP.md` har tabellen "Vem gjorde vad" ifylld, med git-namnen exakt som de står i git.
 - [ ] Reflektionen finns **inte** i repot. Den lämnas in privat.
 
@@ -32,7 +32,7 @@ Gå igenom listan innan ni laddar ner zippen. Alla punkter ska vara ✅.
 
 ## Kodkvalitet (G)
 
-- [ ] Klasser med tydliga ansvar (SRP). Gränssnitt, databas och affärslogik är åtskilda (SoC).
+- [x] Klasser med tydliga ansvar (SRP). Gränssnitt, databas och affärslogik är åtskilda (SoC).
 - [ ] Repository, designmönster och interface som ni pekar ut finns i er egen kod. Startkoden (gränssnittet, `InMemory…Repository` och de interface som fanns från början) räknas inte.
 - [ ] Samma regel finns på ett enda ställe (DRY).
 - [ ] Namn säger vad saker är. Inga kommentarer som bara upprepar koden.
