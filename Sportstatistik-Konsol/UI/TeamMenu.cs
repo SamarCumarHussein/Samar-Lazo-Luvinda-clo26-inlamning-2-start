@@ -64,7 +64,7 @@ public class TeamMenu
 
         foreach (Player player in players)
         {
-            Console.WriteLine($"  {$"{player.FirstName}".Trim()}, {player.Position}");
+            Console.WriteLine($"  {player.FirstName}, {player.Position}");
         }
     }
 
