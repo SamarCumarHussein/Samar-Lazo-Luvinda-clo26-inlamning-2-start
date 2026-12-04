@@ -85,65 +85,63 @@ Vi valde att använda SQL Server tillsammans med Entity Framework Core för att 
 Vi valde även SQL Server eftersom databasen hanterar relationerna mellan projektets olika entiteter.
 
 ## UML-klassdiagram
+```mermaid-diagrams
+classDiagram
+    class Team {
+        +int Id
+        +string Name
+        +List~Player~ Players
+    }
 
-```mermaid
+    class Player {
+        +int Id
+        +int TeamId
+        +string Position
+        +string FirstName
+    }
 
-class Team {
-    +int Id
-    +string Name
-    +List~Player~ Players
-}
+    class Match {
+        +int Id
+        +int HomeTeamId
+        +int AwayTeamId
+        +int HomeGoals
+        +int AwayGoals
+        +DateTime MatchDate
+        +string Note
+    }
 
-class Player {
-    +int Id
-    +int TeamId
-    +string Position
-    +string FirstName
-}
+    class Position {
+        +int Id
+        +string Name
+        +bool IsDefault
+    }
 
-class Match {
-    +int Id
-    +int HomeTeamId
-    +int AwayTeamId
-    +int HomeGoals
-    +int AwayGoals
-    +DateTime MatchDate
-    +string Note
-}
+    class SquadLimit {
+        +int TeamId
+        +int Season
+        +int MaxPlayers
+    }
 
-class Position {
-    +int Id
-    +string Name
-    +bool IsDefault
-}
+    class StandingRow {
+        +int TeamId
+        +string TeamName
+        +int Played
+        +int Won
+        +int Drawn
+        +int Lost
+        +int GoalsFor
+        +int GoalsAgainst
+        +int GoalDifference
+        +int Points
+    }
 
-class SquadLimit {
-    +int TeamId
-    +int Season
-    +int MaxPlayers
-}
-
-class StandingRow {
-    +int TeamId
-    +string TeamName
-    +int Played
-    +int Won
-    +int Drawn
-    +int Lost
-    +int GoalsFor
-    +int GoalsAgainst
-    +int GoalDifference
-    +int Points
-}
-
-Team "1" -- "0..*" Player : består av
-Team "1" -- "0..*" Match : spelar som hemmalag
-Team "1" -- "0..*" Match : spelar som bortalag
-Team "1" -- "0..*" SquadLimit : har spelargräns
-Team "1" -- "0..*" StandingRow : har tabellrad
+    Team "1" -- "0..*" Player : har spelare
+    Team "1" -- "0..*" Match : hemmalag
+    Team "1" -- "0..*" Match : bortalag
+    Team "1" -- "0..*" SquadLimit : har spelargräns
+    Player "0..*" -- "1" Position : har position
 
 ```
-
 ## Refactoring-logg
 
 Här redovisas minst tre förbättringar som har gjorts i projektets kod.
