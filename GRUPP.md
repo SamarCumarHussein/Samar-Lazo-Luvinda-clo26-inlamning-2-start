@@ -17,7 +17,7 @@
 
 | Namn   | Roll i gruppen         | Ansvar i koden (vilka klasser/delar)                  |
 | -----  | --------------         | -------------------------------------                 |
-|Samar   |                        | Klasser,context,Seed och Databasanslutning            |
+|Samar   |                        | Klasser, context, Seed och Databasanslutning          |
 |Lazo    |                        | SquadLimitService och Observer                        |
 |Luvinda |                        | StandingsService, PositionService och ResultFormatter |
 
@@ -27,11 +27,11 @@
 
 Skriv in varje persons git-namn exakt som det står i `git config user.name`. Skriv ingen e-postadress här. Läraren använder tabellen mot git-historiken. Beskriv ansvaret konkret: vilka klasser, menyer, tester eller dokument.
 
-| Namn    | Git-namn (`user.name`) | Ansvar i koden                              | Ansvar i dokument (README, GRANSKNINGSNOTIS, log)|
-|------   |------------------------|-------------------------------------------- | -----------------------------------------------  |
-| Samar   | SamarCumarHussein      | Klasser, context, Seed och Databasanslutning|                                                  |
-| Lazo    | lazohussain            | Service - SquadLimit och Observer           |                                                  |
-| Luvinda | Luvinda-Sanchana       | Servic - Standings , Postion & Result       |
+| Namn    | Git-namn (`user.name`) | Ansvar i koden                              | Ansvar i dokument (README, GRANSKNINGSNOTIS, log) |
+|------   |------------------------|-------------------------------------------- | -----------------------------------------------   |
+| Samar   | SamarCumarHussein      | Klasser, context, Seed och Databasanslutning|                                                   |
+| Lazo    | lazohussain            | Service - SquadLimit och Observer           |                                                   |
+| Luvinda | Luvinda-Sanchana       | Service - Standings , Postion & Result       |
 
 ## Kanban
 
