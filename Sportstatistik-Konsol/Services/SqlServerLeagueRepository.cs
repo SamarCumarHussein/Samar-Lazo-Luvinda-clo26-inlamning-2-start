@@ -129,5 +129,31 @@ public class SqlServerLeagueRepository : ILeagueRepository
         _context.Positions.Remove(position);
         _context.SaveChanges();
     }
+
+    // Hämtar alla truppgränser för en säsong.
+    public List<SquadLimit> GetSquadLimits(int season)
+    {
+        return _context.SquadLimits
+            .Where(s => s.Season == season)
+            .ToList();
+    }
+
+    // Skapar eller uppdaterar en truppgräns för ett lag och en säsong.
+    public void SaveSquadLimit(SquadLimit limit)
+    {
+        SquadLimit? existing = _context.SquadLimits
+            .FirstOrDefault(s => s.TeamId == limit.TeamId && s.Season == limit.Season);
+
+        if (existing != null)
+        {
+            existing.MaxPlayers = limit.MaxPlayers;
+        }
+        else
+        {
+            _context.SquadLimits.Add(limit);
+        }
+
+        _context.SaveChanges();
+    }
 }
 

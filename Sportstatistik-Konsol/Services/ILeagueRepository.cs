@@ -27,4 +27,8 @@ public interface ILeagueRepository
     void DeletePositionAndReassignPlayers(int positionId, string fallbackPositionName);
 
     // Du behöver bygga ut detta mer: metoder för positioner och truppgränser när ni sparar dem i databasen.
+
+    // Truppgränser
+    List<SquadLimit> GetSquadLimits(int season);
+    void SaveSquadLimit(SquadLimit limit);
 }

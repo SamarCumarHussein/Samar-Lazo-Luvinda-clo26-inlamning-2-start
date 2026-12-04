@@ -51,7 +51,7 @@ ILeagueRepository repository =
 // De här ska ni bygga. Tills dess visar menyn demodata eller "Inte implementerat ännu".
 IStandingsService standings = new StandingsService(repository);
 IPositionService positions = new PositionService(repository);
-ISquadLimitService squadLimits = new SquadLimitService();
+ISquadLimitService squadLimits = new SquadLimitService(repository);
 IResultFormatter formatter = new ResultFormatter();
 
 var teamMenu = new TeamMenu(repository, positions, squadLimits);
