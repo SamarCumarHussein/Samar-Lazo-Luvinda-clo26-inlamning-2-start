@@ -50,6 +50,8 @@ public class MatchMenu
             AwayTeamId = away.Id,
             HomeGoals = ConsoleInput.ReadInt("Mål hemma", min: 0, max: 99),
             AwayGoals = ConsoleInput.ReadInt("Mål borta", min: 0, max: 99),
+            MatchDate = ConsoleInput.ReadDate("Datum").ToDateTime(TimeOnly.MinValue),
+            Note = ConsoleInput.ReadText("Anteckning (valfri)")
         };
 
         // Du behöver bygga ut detta mer: fråga efter datum (ConsoleInput.ReadDate) och en valfri
@@ -68,11 +70,11 @@ public class MatchMenu
             return;
         }
 
-        foreach (Match match in matches)
+        foreach (Match match in matches.OrderBy(m => m.MatchDate))
         {
-            // Du behöver bygga ut detta mer: visa datum och anteckning, och sortera på datum.
-            Console.WriteLine($"{match.Id}. {TeamName(match.HomeTeamId)} mot {TeamName(match.AwayTeamId)}, " +
-                              $"{_formatter.FormatResult(match.HomeGoals, match.AwayGoals)}");
+            string noteText = string.IsNullOrWhiteSpace(match.Note) ? "" : $" ({match.Note})";
+            Console.WriteLine($"{match.Id}. [{match.MatchDate:yyyy-MM-dd}] {TeamName(match.HomeTeamId)} mot {TeamName(match.AwayTeamId)}, " +
+                              $"{_formatter.FormatResult(match.HomeGoals, match.AwayGoals)}{noteText}");
         }
     }
 
