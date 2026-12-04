@@ -2,21 +2,93 @@ using Sportstatistik.Models;
 
 namespace Sportstatistik.Services;
 
-/// <summary>
-/// Ska byggas av er. GetStandings visar demodata så att tabellen går att titta på.
-/// </summary>
 public class StandingsService : IStandingsService
 {
-    // DEMO: samma påhittade tabell för varje säsong. Den visar hur tabellen ska se ut för de sex
-    // matcher som InMemoryLeagueRepository seedar, men den räknas inte fram ur dem.
-    // Du behöver bygga ut detta mer: räkna fram tabellen ur säsongens matcher. Vinst ger 3 poäng,
-    // oavgjort 1 och förlust 0. Bara matcher med datum från 1 januari till och med 31 december räknas.
-    // Sortera på poäng, sedan målskillnad, sedan gjorda mål, sedan lagnamn.
-    public List<StandingRow> GetStandings(int season) =>
-    [
-        new StandingRow { TeamId = 1, TeamName = "Ummis IF", Played = 3, Won = 2, Drawn = 1, Lost = 0, GoalsFor = 5, GoalsAgainst = 3, GoalDifference = 2, Points = 7 },
-        new StandingRow { TeamId = 2, TeamName = "Bryggeriet BK", Played = 3, Won = 1, Drawn = 1, Lost = 1, GoalsFor = 6, GoalsAgainst = 5, GoalDifference = 1, Points = 4 },
-        new StandingRow { TeamId = 4, TeamName = "Lagret United", Played = 3, Won = 0, Drawn = 2, Lost = 1, GoalsFor = 3, GoalsAgainst = 4, GoalDifference = -1, Points = 2 },
-        new StandingRow { TeamId = 3, TeamName = "Kontoret FF", Played = 3, Won = 0, Drawn = 2, Lost = 1, GoalsFor = 2, GoalsAgainst = 4, GoalDifference = -2, Points = 2 },
-    ];
+    private readonly ILeagueRepository _repository;
+
+    public StandingsService(ILeagueRepository repository)
+    {
+        _repository = repository;
+    }
+
+    public List<StandingRow> GetStandings(int season)
+    {
+        List<Team> teams = _repository.GetAllTeams();
+        Dictionary<int, StandingRow> rowsByTeamId = teams.ToDictionary(
+            t => t.Id,
+            t => new StandingRow
+            {
+                TeamId = t.Id,
+                TeamName = t.Name
+            });
+
+        // Önskemål 2: Säsongen följer kalenderåret (1 jan – 31 dec) baserat på MatchDate.
+        IEnumerable<Match> seasonMatches = _repository.GetAllMatches()
+            .Where(m => m.MatchDate.Year == season);
+
+        foreach (Match match in seasonMatches)
+        {
+            if (!rowsByTeamId.TryGetValue(match.HomeTeamId, out StandingRow? home))
+            {
+                home = new StandingRow
+                {
+                    TeamId = match.HomeTeamId,
+                    TeamName = match.HomeTeam?.Name ?? $"Lag {match.HomeTeamId}"
+                };
+                rowsByTeamId[match.HomeTeamId] = home;
+            }
+
+            if (!rowsByTeamId.TryGetValue(match.AwayTeamId, out StandingRow? away))
+            {
+                away = new StandingRow
+                {
+                    TeamId = match.AwayTeamId,
+                    TeamName = match.AwayTeam?.Name ?? $"Lag {match.AwayTeamId}"
+                };
+                rowsByTeamId[match.AwayTeamId] = away;
+            }
+
+            home.Played++;
+            away.Played++;
+
+            home.GoalsFor += match.HomeGoals;
+            home.GoalsAgainst += match.AwayGoals;
+
+            away.GoalsFor += match.AwayGoals;
+            away.GoalsAgainst += match.HomeGoals;
+
+            if (match.HomeGoals > match.AwayGoals)
+            {
+                home.Won++;
+                home.Points += 3;
+                away.Lost++;
+            }
+            else if (match.HomeGoals < match.AwayGoals)
+            {
+                away.Won++;
+                away.Points += 3;
+                home.Lost++;
+            }
+            else
+            {
+                home.Drawn++;
+                away.Drawn++;
+                home.Points += 1;
+                away.Points += 1;
+            }
+        }
+
+        foreach (StandingRow row in rowsByTeamId.Values)
+        {
+            row.GoalDifference = row.GoalsFor - row.GoalsAgainst;
+        }
+
+        // Funktion 7: Sortera på poäng, målskillnad, gjorda mål, sedan lagnamn.
+        return rowsByTeamId.Values
+            .OrderByDescending(r => r.Points)
+            .ThenByDescending(r => r.GoalDifference)
+            .ThenByDescending(r => r.GoalsFor)
+            .ThenBy(r => r.TeamName, StringComparer.Create(new System.Globalization.CultureInfo("sv-SE"), ignoreCase: true))
+            .ToList();
+    }
 }
