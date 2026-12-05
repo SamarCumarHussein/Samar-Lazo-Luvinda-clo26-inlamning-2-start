@@ -10,10 +10,10 @@
 
 | Fält | Värde |
 |------|-------|
-| Granskad grupp (ni) | |
-| Granskare (grupp, personer) | |
-| Datum för granskningen | |
-| Granskaren har bjudits in som medarbetare (ja/nej) | |
+| Granskad grupp (ni) | Sportstatistik (konsol) |
+| Granskare (grupp, personer) | Marcus Medina |
+| Datum för granskningen | 2026-12-05 |
+| Granskaren har bjudits in som medarbetare (ja/nej) | ja |
 | Granskningen klar och godkänd av den granskade gruppen (ja/nej, datum) | |
 
 **Regel:** en annan grupp måste granska det slutliga resultatet. Två grupper får inte granska varandra.
@@ -26,7 +26,14 @@ Ett ärende per problem. Ett nytt ärende för varje nytt problem. Numrera i ord
 
 | ID | Datum | Typ | Vem hittade | Vad hände (steg för steg) | Förväntat | Status | Hur löstes det |
 |----|-------|-----|-------------|---------------------------|-----------|--------|----------------|
-| P1 | | glitch / quirk / bugg / krångel | | | | öppen / löst / accepterat | |
+| P1 | 2026-12-05 | bugg | Marcus (granskare) | Tom SQL Server i Docker, satte `DB_CONNECTION`, körde `dotnet run`. Programmet kraschar direkt vid start. | Databasen skapas och seedas | öppen | |
+| P2 | 2026-12-05 | quirk | Marcus (granskare) | Startade utan `DB_CONNECTION`, och en gång när databasen inte gick att nå. Man får en lång röd stack trace. | Ett kort meddelande på svenska | öppen | |
+| P3 | 2026-12-05 | quirk | Marcus (granskare) | Registrera match, valde lag 1 mot lag 1, fyllde i mål, datum och anteckning. Först då kom "Ett lag kan inte möta sig självt." | Felet direkt efter att man valt bortalaget | öppen | |
+| P4 | 2026-12-05 | quirk | Marcus (granskare) | Positioner, Ta bort position, valde "Övrigt". Fick frågan "Fortsätta? (j/n)", svarade j, och fick sedan veta att den inte får tas bort. | Säga nej direkt, innan frågan | öppen | |
+| P5 | 2026-12-05 | quirk | Marcus (granskare) | Ta bort position, valde "Målvakt". Meddelandet blev "Något gick fel: En standardposition kan inte tas bort." | Samma sorts varning som för "Övrigt" | öppen | |
+| P6 | 2026-12-05 | quirk | Marcus (granskare) | Ta bort match. Utskriften blev "Match uppdaterad: Match borttagen: 1". | En rad som går att läsa direkt | öppen | |
+| P7 | 2026-12-05 | quirk | Marcus (granskare) | Läste i `SquadLimitService`: vilka varningar som visats sparas bara i minnet. Efter omstart kommer samma 80 %-varning igen. | Varningen visas inte igen förrän säsongen byts (önskemål 4) | öppen | |
+| P8 | 2026-12-05 | quirk | Marcus (granskare) | Läste i `SportstatikSeed.cs`: matchdatumen räknas bakåt från dagens datum. Startar man programmet första gången i början av januari hamnar alla matcher på förra året, och tabellen för året blir tom. | Exempeldata som syns i tabellen | öppen | |
 
 **Typer:**
 - **Glitch:** något som bara händer ibland.
@@ -40,19 +47,33 @@ Ett ärende per problem. Ett nytt ärende för varje nytt problem. Numrera i ord
 
 Kopiera blocket nedan för varje ärende. Fyll i så mycket som ni kan. Ett kort svar är bättre än ingen logg.
 
-### P1: rubrik
+### P1: databasen skapas inte mot en tom SQL Server
 
-- **Typ:**
-- **Hittad av:**
-- **Datum:**
+- **Typ:** bugg
+- **Hittad av:** Marcus (granskare)
+- **Datum:** 2026-12-05
 - **Steg för att återskapa:**
-- **Förväntat:**
-- **Faktiskt:**
-- **Fel-meddelande (om något):**
-- **Orsak (om ni vet den):**
-- **Åtgärd:** vad ni ändrade, och i vilken commit (hash eller länk).
-- **Verifierad av:** vem som kontrollerade att det fungerar, och hur.
-- **Status:** öppen / löst / accepterat (och varför, om accepterat).
+  1. Starta en helt ny SQL Server i Docker (2022-latest), utan någon databas.
+  2. `dotnet user-secrets set "DB_CONNECTION" "<connectionstring>" --project Sportstatistik-Konsol`
+  3. `dotnet run --project Sportstatistik-Konsol`
+- **Förväntat:** databasen och tabellerna skapas och exempeldata läggs in.
+- **Faktiskt:** kraschar på `context.Database.EnsureCreated()` (`Program.cs` rad 33). Startar man en gång till kraschar det likadant.
+- **Fel-meddelande (om något):** `Introducing FOREIGN KEY constraint 'FK_Matches_Teams_HomeTeamId' on table 'Matches' may cause cycles or multiple cascade paths. Specify ON DELETE NO ACTION or ON UPDATE NO ACTION, or modify other FOREIGN KEY constraints.`
+- **Orsak (om ni vet den):** jag tror att det beror på att `Match` har två kopplingar till `Team` (hemmalag och bortalag, `SportstatistikContext.cs` rad 17–27). SQL Server vill inte att båda tar bort matcher automatiskt när ett lag tas bort. Hos er fanns nog databasen redan från en tidigare körning. Då gör `EnsureCreated()` ingenting, och felet syns inte.
+  Jag testade att lägga till `.OnDelete(DeleteBehavior.Restrict)` på båda relationerna i en lokal kopia. Då skapades databasen, och allt annat jag testade fungerade (se nedan). Ni bestämmer förstås själva hur ni vill lösa det.
+- **Tips för att testa själva:** byt namn på databasen i er connectionstring (till exempel `Database=SportTest1`). Då får ni en helt tom databas, precis som läraren.
+- **Åtgärd:**
+- **Verifierad av:**
+- **Status:** öppen
+
+### Det här testade jag med lösningen från P1, och det fungerade
+
+- Lista lag, och tabellen för 2026 (sorteringen och `+2` och `2–1` ser rätt ut).
+- Lägga till en egen position ("Libero"). En dubblett med liten bokstav ("libero") stoppas.
+- Ta bort en egen position. Spelaren med den positionen flyttades till "Övrigt".
+- Sätta truppgräns 3 för ett lag, och lägga till spelare. Varningen "har överskridit truppgränsen (4/3)" kom en gång och inte igen för nästa spelare.
+- Ta bort en match med bekräftelse. Tabellen räknades om.
+- Starta om programmet: datan fanns kvar, och exempeldatan lades inte in en gång till.
 
 ---
 
