@@ -85,11 +85,8 @@ Vi valde att använda SQL Server tillsammans med Entity Framework Core för att 
 Vi valde även SQL Server eftersom databasen hanterar relationerna mellan projektets olika entiteter.
 
 ## UML-klassdiagram
-```mermaid-diagrams
-
+```mermaid
 classDiagram
-    direction TB
-
     class Team {
         +int Id
         +string Name
@@ -138,14 +135,12 @@ classDiagram
         +int Points
     }
 
-    Team "1" --> "0..*" Player : består av
-    Player "0..*" --> "1" Position : tilldelas
-
-    Team "1" --> "0..*" Match : spelar hemma
-    Team "1" --> "0..*" Match : spelar borta
-
-    Team "1" --> "0..*" SquadLimit : begränsas av
-    Team "1" --> "0..*" StandingRow : har tabellstatistik
+    Team "1" --> "*" Player : består av
+    Player "*" --> "1" Position : tilldelas
+    Team "1" --> "*" Match : spelar hemma
+    Team "1" --> "*" Match : spelar borta
+    Team "1" --> "*" SquadLimit : begränsas av
+    Team "1" --> "*" StandingRow : har tabellstatistik
 
 
 ```
