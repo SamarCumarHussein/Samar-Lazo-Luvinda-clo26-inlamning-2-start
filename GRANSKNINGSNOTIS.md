@@ -4,6 +4,7 @@
 **Datum:** 2026-12-05  
 
 ## Vilket område?
+
 `Sportstatistik-Konsol/Services/SquadLimitService.cs` i klassen `SquadLimitService`:
 ```csharp
 private readonly HashSet<(int TeamId, int Season)> _warned80 = new();
