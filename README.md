@@ -1,30 +1,8 @@
-# Sportstatistik – Konsol
+# Inlämning 2: Grupparbete
 
-## Om projektet
+> Projektnamn: Sportstatistik
 
-Sportstatistik är ett konsolprogram för att hantera en korpserie. 
-Programmet gör det möjligt att administrera lag, spelare, matcher och serietabeller.
-Vi använder även designmönstret Observer för att kunna skicka notifieringar när en match uppdateras, exempelvis när en match registreras eller ändras.
-### Funktioner
-
-- Lista och lägga till lag.
-- Registrera och lista matcher.
-- Ta bort matcher.
-- Visa serietabell för en säsong.
-- Lägga till och lista spelare.
-- Hantera spelarpositioner.
-- Hantera truppgränser för lag och säsonger.
-
-## Tekniker
-
-- C#
-- .NET 10
-- SQL Server
-- Entity Framework Core
-- Docker
-- Git och GitHub 
-- Rider 
-- VS
+---
 
 ## Upplägg
 
@@ -34,58 +12,20 @@ Vi använder även designmönstret Observer för att kunna skicka notifieringar 
 
 ## Projektstruktur
 
-| Mapp/fil | Beskrivning |
-|---|---|
-| Data | Databaskontext och seedning av exempeldata |
-| Models | Klasser som beskriver projektets data |
-| Services | Affärslogik, beräkningar och tjänster |
-| UI | Konsolmenyer och användargränssnitt |
+| Mapp/fil   | Beskrivning                                 |
+|------------|-------------------------------------------- |
+| Data       | Databaskontext och seedning av exempeldata  |
+| Models     | Klasser som beskriver projektets data       |
+| Services   | Affärslogik, beräkningar och tjänster       |
+| UI         | Konsolmenyer och användargränssnitt         |
 | Program.cs | Startar programmet och kopplar ihop delarna |
 
 ## Så kör du projektet
 Projektet kräver .NET 10 SDK och Docker Desktop för att köra SQL Server.
 Annars går det inte!
 
-Klona projektet:
-
-```bash
-git clone https://github.com/SamarCumarHussein/Samar-Lazo-Luvinda-clo26-inlamning-2-start.git
-```
-
-Gå till projektmappen:
-
-```bash
-cd Sportstatistik-Konsol
-```
-
-Starta SQL Server med Docker:
-
-```bash
-docker run -d --name sqlserver -e ACCEPT_EULA=Y -e MSSQL_SA_PASSWORD=<ett-starkt-lösenord> -p 1433:1433 mcr.microsoft.com/mssql/server:2022-latest
-```
-
-Installera och konfigurera User Secrets:
-
-```bash
-dotnet user-secrets init
-dotnet user-secrets set "DB_CONNECTION" "Server=localhost,1433;Database=Sportstatistik;User Id=sa;Password=<ert-lösenord>;TrustServerCertificate=True;"
-```
-
-Bygg och starta projektet:
-
-```bash
-dotnet restore
-dotnet build
-dotnet run
-```
-
-## Databas
-
-Vi valde att använda SQL Server tillsammans med Entity Framework Core för att lagra information om lag, spelare, matcher, positioner och truppgränser.
-Vi valde även SQL Server eftersom databasen hanterar relationerna mellan projektets olika entiteter.
 
 ## UML-klassdiagram
-```mermaid
 classDiagram
     class Team {
         +int Id
@@ -146,21 +86,20 @@ classDiagram
 ```
 ## Refactoring-logg
 
-Här redovisas minst tre förbättringar som har gjorts i projektets kod.
+Minst tre förbättringar i er egen kod, före och efter:
 
-### 1.
+### 1. Rensning av Player-modellen
+- Problem: Modellen innehöll onödiga egenskaper.
+- Före: LastName, BirthDate, HairColor, HeightCm och Religion.
+- Efter: Vi tog bort egenskaper som inte behövdes.
+- Varför blev det bättre? Modellen blev enklare och tydligare.
 
-- **Problem:** 
-- **Före:** .
-- **Efter:** 
-- **Varför blev det bättre?** 
+### 2. Flytt av skapandet av repository
 
-### 2. 
-
-- **Problem:** 
-- **Före:** 
-- **Efter:** 
-- **Varför blev det bättre?**
+- **Problem:** `Program.cs` ansvarade för att skapa databaskontexten och repositoryt.
+- **Före:** All kod för att skapa dem låg direkt i `Program.cs`.
+- **Efter:** Vi skapade `IRepositoryFactory` och `RepositoryFactory` för att samla skapandet på ett ställe.
+- **Varför blev det bättre?** `Program.cs` blev tydligare och ansvaret bättre uppdelat.
 
 ### 3. Separering av matchnotifieringar
 
@@ -210,21 +149,24 @@ Här redovisas minst tre förbättringar som har gjorts i projektets kod.
 
 ### Mönster vi valt bort
 
-Vi har inte lagt till fler designmönster eftersom Repository och Observer täcker de behov vi har i projektet.
+Vi valde att inte lägga till fler designmönster än Repository, Factory och Observer. Vi bedömde att dessa mönster räckte för projektets behov. Fler mönster hade kunnat göra lösningen mer komplicerad utan att tillföra någon tydlig nytta.
 
 ## Granskning
 
-Granskning och testning:
-
+- Granskningsnotis: [GRANSKNINGSNOTIS.md](GRANSKNINGSNOTIS.md)
 
 
 ## AI-deklaration
 
 | Verktyg | Vad användes det till | Vilka filer / delar | Vad ändrades efter granskning |
 
-## Git och samarbete
 
-Projektet har utvecklats gemensamt med Git och GitHub. 
-Ändringar har sparats genom commits och pushats till gruppens repository.
+## Tekniker
 
-Vi tre, Lazo, Samar och Luvinda har valt att använda en gemensam kanban för att organisera arbetsuppgifter och följa projektets utveckling.
+- C# / .NET 10
+- SQL Server
+- Entity Framework Core
+- Docker
+- Git och GitHub 
+- Rider 
+- VS

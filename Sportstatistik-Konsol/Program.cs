@@ -1,6 +1,4 @@
-
 // Startpunkt för Sportstatistik (konsol).
-using Microsoft.EntityFrameworkCore;
 using System.Globalization;
 using System.Text;
 using Sportstatistik.Data;
@@ -26,23 +24,14 @@ if (string.IsNullOrWhiteSpace(connectionString))
     throw new Exception("Connection string not found.");
 }
 
-// Skapar kopplingen till SQL Server.
-DbContextOptionsBuilder<SportstatistikContext> options =
-    new DbContextOptionsBuilder<SportstatistikContext>();
+// Factory skapar databaskontexten och repositoryt.
+IRepositoryFactory factory = new RepositoryFactory();
 
-options.UseSqlServer(connectionString);
-
-// Skapar databaskontexten.
-SportstatistikContext context =
-    new SportstatistikContext(options.Options);
+var (repository, context) = factory.Create(connectionString);
 
 // Skapar databasen och lägger in exempeldata.
 context.Database.EnsureCreated();
 SportstatistikSeed.Seed(context);
-
-// Skapar repository.
-ILeagueRepository repository =
-    new SqlServerLeagueRepository(context);
 
 // Skapar tjänster.
 IStandingsService standings = new StandingsService(repository);
