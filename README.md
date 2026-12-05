@@ -26,6 +26,7 @@ Annars går det inte!
 
 
 ## UML-klassdiagram
+```mermaid
 classDiagram
     class Team {
         +int Id
