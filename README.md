@@ -86,18 +86,14 @@ Vi valde även SQL Server eftersom databasen hanterar relationerna mellan projek
 
 ## UML-klassdiagram
 ```mermaid-diagrams
+
 classDiagram
+    direction TB
+
     class Team {
         +int Id
         +string Name
         +List~Player~ Players
-    }
-
-    class Player {
-        +int Id
-        +int TeamId
-        +string Position
-        +string FirstName
     }
 
     class Match {
@@ -108,6 +104,13 @@ classDiagram
         +int AwayGoals
         +DateTime MatchDate
         +string Note
+    }
+
+    class Player {
+        +int Id
+        +int TeamId
+        +string Position
+        +string FirstName
     }
 
     class Position {
@@ -135,11 +138,15 @@ classDiagram
         +int Points
     }
 
-    Team "1" -- "0..*" Player : har spelare
-    Team "1" -- "0..*" Match : hemmalag
-    Team "1" -- "0..*" Match : bortalag
-    Team "1" -- "0..*" SquadLimit : har spelargräns
-    Player "0..*" -- "1" Position : har position
+    Team "1" --> "0..*" Player : består av
+    Player "0..*" --> "1" Position : tilldelas
+
+    Team "1" --> "0..*" Match : spelar hemma
+    Team "1" --> "0..*" Match : spelar borta
+
+    Team "1" --> "0..*" SquadLimit : begränsas av
+    Team "1" --> "0..*" StandingRow : har tabellstatistik
+
 
 ```
 ## Refactoring-logg
