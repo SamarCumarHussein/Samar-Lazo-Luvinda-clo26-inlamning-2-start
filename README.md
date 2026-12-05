@@ -8,7 +8,7 @@
 
 - **Gränssnitt:** Konsol
 - **Databas:** SQL Server
-- **App:** Ett konsolprogram för att hantera en korpserie med lag, spelare, matcher, tabeller, positioner och truppgränser.
+- **App:** Ett konsolbaserat system för att hantera en fotbollsliga med lag, spelare, matcher, serietabeller, spelarpositioner och truppgränser.
 
 ## Projektstruktur
 
@@ -76,12 +76,12 @@ classDiagram
         +int Points
     }
 
-    Team "1" --> "*" Player : består av
-    Player "*" --> "1" Position : tilldelas
-    Team "1" --> "*" Match : spelar hemma
-    Team "1" --> "*" Match : spelar borta
-    Team "1" --> "*" SquadLimit : begränsas av
-    Team "1" --> "*" StandingRow : har tabellstatistik
+    Team "1" --> "0..*" Player : består av
+    Player "0..*" --> "1" Position : tilldelas
+    Team "1" --> "0..*" Match : spelar hemma
+    Team "1" --> "0..*" Match : spelar borta
+    Team "1" --> "0..*" SquadLimit : begränsas av
+    Team "1" --> "0..*" StandingRow : har tabellstatistik
 
 
 ```
@@ -147,6 +147,7 @@ Minst tre förbättringar i er egen kod, före och efter:
 |---|---|---|
 | Repository | ILeagueRepository och SqlServerLeagueRepository | Separera databasåtkomst från övrig programlogik |
 | Observer | MatchChangeNotifier och MatchChangeLogger | Meddela när en match ändras genom händelser |
+|Factory	|IRepositoryFactory och RepositoryFactory|	Samla skapandet av databaskontexten och repositoryt på ett ställe|
 
 ### Mönster vi valt bort
 

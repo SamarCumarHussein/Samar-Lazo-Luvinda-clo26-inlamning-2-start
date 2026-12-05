@@ -28,7 +28,7 @@
 Skriv in varje persons git-namn exakt som det står i `git config user.name`. Skriv ingen e-postadress här. Läraren använder tabellen mot git-historiken. Beskriv ansvaret konkret: vilka klasser, menyer, tester eller dokument.
 
 | Namn    | Git-namn (`user.name`) | Ansvar i koden                              | Ansvar i dokument (README, GRANSKNINGSNOTIS, log) |
-|------   |------------------------|-------------------------------------------- | ------------------------------------------------- |
+|------   |----------------------- |----------------                             | ------------------------------------------------- |
 | Samar   | SamarCumarHussein      | Klasser, context, Seed och Databasanslutning|                                                   |
 | Lazo    | lazohussain            | Service - SquadLimit och Observer           |                                                   |
 | Luvinda | Luvinda-Sanchana       | Service - Standings , Postion & Result      |
@@ -37,17 +37,17 @@ Skriv in varje persons git-namn exakt som det står i `git config user.name`. Sk
 
 - **Verktyg:** GitHub Projects
 - **Länk:**
-- **Inbjudan till `marcusjobb` bekräftad:** [ ja] ja
+- **Inbjudan till `marcusjobb` bekräftad:** [x] ja
 
 ## Gruppregler
 Skriv minst fem regler som ni faktiskt kommer att följa.
-1. Hur ofta ni syncar (datum/tid): 
-2. Hur ni gör branch och merge (till exempel en branch per uppgift, och ingen push direkt på `main` utan att den andra läst):
-3. Hur ni fördelar uppgifter (kanban, och en uppgift per person i taget):
-4. Hur ni hanterar oenighet i kod (vem avgör, och vad gäller om ni inte blir överens):
-5. Hur ni använder AI tillsammans (vad som får genereras, och hur ni granskar det):
+1. Hur ofta ni syncar (datum/tid): Vi håller regelbunden kontakt och informerar varandra om arbetets framsteg och eventuella problem.
+2. Kodhantering: Vi granskar våra ändringar innan vi pushar dem till GitHub.
+3. Hur ni fördelar uppgifter (kanban, och en uppgift per person i taget): Vi fördelar uppgifterna via GitHub Projects och ansvarar för att slutföra våra tilldelade uppgifter.
+4. Hur ni hanterar oenighet i kod (vem avgör, och vad gäller om ni inte blir överens): Om vi har olika åsikter diskuterar vi alternativen och kommer överens om en lösning tillsammans.
+5. Hur ni använder AI tillsammans: Varje gruppmedlem ansvarar för att förstå, kontrollera och kunna förklara den kod som används.
 
 ## Kanban-status vid inlämning
 
-- Antal kort i Done:
-- Antal kort kvar i Backlog:
+- Antal kort i Done: 5
+- Antal kort kvar i Backlog: 0

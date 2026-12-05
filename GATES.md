@@ -16,7 +16,7 @@ Gå igenom listan innan ni laddar ner zippen. Alla punkter ska vara ✅.
 - [x] Minst tre commits. Varje commit har er egen `user.name` och `user.email`.
 - [x] Alla i gruppen har committat kod, inte bara dokument.
 - [x] Historiken är inte omskriven (inga force-push eller squash på `main`).
-- [ ] `GRUPP.md` har tabellen "Vem gjorde vad" ifylld, med git-namnen exakt som de står i git.
+- [x] `GRUPP.md` har tabellen "Vem gjorde vad" ifylld, med git-namnen exakt som de står i git.
 - [x] Reflektionen finns **inte** i repot. Den lämnas in privat.
 
 ## Bygge och körning
