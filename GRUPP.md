@@ -29,15 +29,15 @@ Skriv in varje persons git-namn exakt som det står i `git config user.name`. Sk
 
 | Namn    | Git-namn (`user.name`) | Ansvar i koden                              | Ansvar i dokument (README, GRANSKNINGSNOTIS, log) |
 |------   |----------------------- |----------------                             | ------------------------------------------------- |
-| Samar   | SamarCumarHussein      | Klasser, context, Seed och Databasanslutning|                                                   |
-| Lazo    | lazohussain            | Service - SquadLimit och Observer           |                                                   |
-| Luvinda | Luvinda-Sanchana       | Service - Standings , Postion & Result      |
+| Samar   | SamarCumarHussein      | Data & Models                               | README.md, GRUPP.md                               |
+| Lazo    | lazohussain            | Service - SquadLimit och Observer           | README.md                                         |   
+| Luvinda | Luvinda-Sanchana       | Service - Standings , Postion & Result      | GRANSKININGNOTIS.md                               |
 
 ## Kanban
 
 - **Verktyg:** GitHub Projects
 - **Länk:**
-- **Inbjudan till `marcusjobb` bekräftad:** [x] ja
+- **Inbjudan till `marcusjobb` bekräftad:** [ja] ja
 
 ## Gruppregler
 Skriv minst fem regler som ni faktiskt kommer att följa.

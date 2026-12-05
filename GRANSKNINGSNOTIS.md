@@ -1,7 +1,7 @@
 # Granskningsnotis (F4)
 
 **Grupp:**
-**Datum:**
+**Datum:** 2026-12-05
 
 ---
 
