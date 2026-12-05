@@ -3,10 +3,11 @@
 **Grupp:** Samar, Lazo, Luvinda  
 **Datum:** 2026-12-05  
 
-## Vilket område?
+
+## Varför har ni inte ändrat det än?
 
 `Sportstatistik-Konsol/Services/SquadLimitService.cs` i klassen `SquadLimitService`:
-```csharp
+
 private readonly HashSet<(int TeamId, int Season)> _warned80 = new();
 
 ## Vad är svagt?
