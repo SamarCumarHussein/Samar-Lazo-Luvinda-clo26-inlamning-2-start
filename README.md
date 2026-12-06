@@ -26,35 +26,34 @@ Annars går det inte!
 
 
 ## Gränssnittsplanen
-
-```mermaid
+flowchart TD
     A[HUVUDMENY]
 
     A --> B[Hantera lag]
-    A --> C[Hantera spelare]
-    A --> D[Hantera matcher]
-    A --> E[Serietabell]
-    A --> F[Hantera positioner]
-    A --> G[Avsluta]
-
     B --> B1[Visa lag]
     B --> B2[Lägg till lag]
     B --> B3[Ta bort lag]
 
+    A --> C[Hantera spelare]
     C --> C1[Visa spelare]
     C --> C2[Lägg till spelare]
     C --> C3[Ta bort spelare]
 
+    A --> D[Hantera matcher]
     D --> D1[Visa matcher]
     D --> D2[Registrera match]
     D --> D3[Ta bort match]
 
+    A --> E[Serietabell]
     E --> E1[Visa aktuell tabell]
 
+    A --> F[Hantera positioner]
     F --> F1[Visa positioner]
     F --> F2[Lägg till position]
     F --> F3[Ta bort position]
-```
+
+    A --> G[Avsluta]
+
 
 ## UML-klassdiagram
 ```mermaid
@@ -123,13 +122,16 @@ Minst tre förbättringar i er egen kod, före och efter:
 ### 1. Rensning av Player-modellen
 - **Problem:** Modellen innehöll onödiga egenskaper.
 - **Före:** LastName, BirthDate, HairColor, HeightCm och Religion.
-public int Id { get; set; }
-public string FirstName { get; set; }
-public string LastName { get; set; }
-public DateTime BirthDate { get; set; }
-public string HairColor { get; set; }
-public int HeightCm { get; set; }
-public string Religion { get; set; }
+public class Player
+{
+    public int Id { get; set; }
+    public string FirstName { get; set; }
+    public string LastName { get; set; }
+    public DateTime BirthDate { get; set; }
+    public string HairColor { get; set; }
+    public int HeightCm { get; set; }
+    public string Religion { get; set; }
+
 
 - **Efter:** Vi tog bort egenskaper som inte behövdes.
 {
