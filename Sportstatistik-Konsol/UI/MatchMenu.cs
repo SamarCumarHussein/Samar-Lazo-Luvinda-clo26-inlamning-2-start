@@ -109,8 +109,7 @@ public class MatchMenu
             return;
         }
         _repository.DeleteMatch(match.Id);
-        _notifier.Notify($"Match borttagen: {match.Id}");
-
+        _notifier.Notify($"Match borttagen: {TeamName(match.HomeTeamId)} mot {TeamName(match.AwayTeamId)}");
         Console.WriteLine("Matchen är borttagen.");
     }
 
