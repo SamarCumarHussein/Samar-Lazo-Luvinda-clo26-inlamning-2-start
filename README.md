@@ -26,33 +26,6 @@ Annars går det inte!
 
 
 ## Gränssnittsplanen
-flowchart TD
-    A[HUVUDMENY]
-
-    A --> B[Hantera lag]
-    B --> B1[Visa lag]
-    B --> B2[Lägg till lag]
-    B --> B3[Ta bort lag]
-
-    A --> C[Hantera spelare]
-    C --> C1[Visa spelare]
-    C --> C2[Lägg till spelare]
-    C --> C3[Ta bort spelare]
-
-    A --> D[Hantera matcher]
-    D --> D1[Visa matcher]
-    D --> D2[Registrera match]
-    D --> D3[Ta bort match]
-
-    A --> E[Serietabell]
-    E --> E1[Visa aktuell tabell]
-
-    A --> F[Hantera positioner]
-    F --> F1[Visa positioner]
-    F --> F2[Lägg till position]
-    F --> F3[Ta bort position]
-
-    A --> G[Avsluta]
 
 
 ## UML-klassdiagram
@@ -147,14 +120,18 @@ public class Player
 
 - **Problem:** I början av projektet användes exempeldata som sparades i minnet och försvann när programmet stängdes.
 - **Före:**  Lag, spelare och matcher skapades i InMemoryLeagueRepository.
+```bash
     {
         AddTeam(new Team { Name = "Ummis IF" });
         AddTeam(new Team { Name = "Bryggeriet BK" });
         AddTeam(new Team { Name = "Kontoret FF" });
         AddTeam(new Team { Name = "Lagret United" });
-
+```
 - **Efter:** Vi flyttade seed-datan till den separata klassen SportstatistikSeed.cs.
 
+```bash
+
+    public static void Seed(SportstatistikContext context)
     {
         if (context.Teams.Any())
         {
@@ -168,13 +145,20 @@ public class Player
 
         context.SaveChanges();
 
+```
 - **Varför blev det bättre?** Program.cs blev kortare och mer lättläst. Seedningen fick ett eget ansvar och koden blev enklare att ha koll på.
 
 ### 3. Separering av matchnotifieringar
 
 - **Problem:** Information om matchändringar behöver kunna skickas till andra delar av programmet.
 - **Före:** 
+```bash
+
+```
 - **Efter:** `MatchChangeNotifier` skickar händelser och `MatchChangeLogger` lyssnar på dem.
+```bash
+
+```
 - **Varför blev det bättre?** Klasserna får tydligare ansvarsområden och blir mindre beroende av varandra.
 
 ## Fält och data
