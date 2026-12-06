@@ -26,33 +26,35 @@ Annars går det inte!
 
 
 ## Gränssnittsplanen
-HUVUDMENY
-|
-|-- Hantera lag
-|   |-- Visa lag
-|   |-- Lägg till lag
-|   |-- Ta bort lag
-|
-|-- Hantera spelare
-|   |-- Visa spelare
-|   |-- Lägg till spelare
-|   |-- Ta bort spelare
-|
-|-- Hantera matcher
-|   |-- Visa matcher
-|   |-- Registrera match
-|   |-- Ta bort match
-|
-|-- Serietabell
-|   |-- Visa aktuell tabell
-|
-|-- Hantera positioner
-|   |-- Visa positioner
-|   |-- Lägg till position
-|   |-- Ta bort position
-|
-|-- Avsluta
 
+```mermaid
+    A[HUVUDMENY]
+
+    A --> B[Hantera lag]
+    A --> C[Hantera spelare]
+    A --> D[Hantera matcher]
+    A --> E[Serietabell]
+    A --> F[Hantera positioner]
+    A --> G[Avsluta]
+
+    B --> B1[Visa lag]
+    B --> B2[Lägg till lag]
+    B --> B3[Ta bort lag]
+
+    C --> C1[Visa spelare]
+    C --> C2[Lägg till spelare]
+    C --> C3[Ta bort spelare]
+
+    D --> D1[Visa matcher]
+    D --> D2[Registrera match]
+    D --> D3[Ta bort match]
+
+    E --> E1[Visa aktuell tabell]
+
+    F --> F1[Visa positioner]
+    F --> F2[Lägg till position]
+    F --> F3[Ta bort position]
+```
 
 ## UML-klassdiagram
 ```mermaid
@@ -121,18 +123,15 @@ Minst tre förbättringar i er egen kod, före och efter:
 ### 1. Rensning av Player-modellen
 - **Problem:** Modellen innehöll onödiga egenskaper.
 - **Före:** LastName, BirthDate, HairColor, HeightCm och Religion.
-public class Player
-{
-    public int Id { get; set; }
-    public string FirstName { get; set; }
-    public string LastName { get; set; }
-    public DateTime BirthDate { get; set; }
-    public string HairColor { get; set; }
-    public int HeightCm { get; set; }
-    public string Religion { get; set; }
-}
+public int Id { get; set; }
+public string FirstName { get; set; }
+public string LastName { get; set; }
+public DateTime BirthDate { get; set; }
+public string HairColor { get; set; }
+public int HeightCm { get; set; }
+public string Religion { get; set; }
+
 - **Efter:** Vi tog bort egenskaper som inte behövdes.
-public class Player
 {
     public int Id { get; set; }
     public int TeamId { get; set; }
@@ -146,7 +145,6 @@ public class Player
 
 - **Problem:** I början av projektet användes exempeldata som sparades i minnet och försvann när programmet stängdes.
 - **Före:**  Lag, spelare och matcher skapades i InMemoryLeagueRepository.
- private void Seed()
     {
         AddTeam(new Team { Name = "Ummis IF" });
         AddTeam(new Team { Name = "Bryggeriet BK" });
@@ -154,13 +152,7 @@ public class Player
         AddTeam(new Team { Name = "Lagret United" });
 
 - **Efter:** Vi flyttade seed-datan till den separata klassen SportstatistikSeed.cs.
-using Sportstatistik.Models;
 
-namespace Sportstatistik.Data;
-
-public class SportstatistikSeed
-{
-    public static void Seed(SportstatistikContext context)
     {
         if (context.Teams.Any())
         {
