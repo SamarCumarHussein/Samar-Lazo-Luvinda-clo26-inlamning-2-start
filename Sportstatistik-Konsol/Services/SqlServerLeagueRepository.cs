@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿
+using Microsoft.EntityFrameworkCore;
 using Sportstatistik.Data;
 using Sportstatistik.Models;
 
@@ -112,15 +113,18 @@ public class SqlServerLeagueRepository : ILeagueRepository
     public void DeletePositionAndReassignPlayers(int positionId, string fallbackPositionName)
     {
         Position? position = _context.Positions.Find(positionId);
+
         if (position == null)
         {
             return;
         }
+
         if (position.IsDefault)
         {
             throw new InvalidOperationException(
                 "En standardposition kan inte tas bort.");
         }
+
         List<Player> affectedPlayers = _context.Players
             .Where(p => p.Position == position.Name)
             .ToList();
@@ -151,6 +155,8 @@ public class SqlServerLeagueRepository : ILeagueRepository
         if (existing != null)
         {
             existing.MaxPlayers = limit.MaxPlayers;
+            existing.Warned80 = limit.Warned80;
+            existing.Warned100 = limit.Warned100;
         }
         else
         {
@@ -160,4 +166,3 @@ public class SqlServerLeagueRepository : ILeagueRepository
         _context.SaveChanges();
     }
 }
-

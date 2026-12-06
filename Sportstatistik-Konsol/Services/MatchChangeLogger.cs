@@ -9,6 +9,6 @@ public class MatchChangeLogger
 
     private void OnMatchChanged(string message)
     {
-        Console.WriteLine($"Match uppdaterad: {message}");
+        Console.WriteLine(message);
     }
 }
