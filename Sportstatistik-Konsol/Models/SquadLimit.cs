@@ -8,4 +8,6 @@ public class SquadLimit
     public int TeamId { get; set; }
     public int Season { get; set; }
     public int MaxPlayers { get; set; }
+    public bool Warned80 { get; set; }
+    public bool Warned100 { get; set; }
 }
