@@ -86,10 +86,10 @@ classDiagram
     Team "1" --> "0..*" Match : spelar borta
     Team "1" --> "0..*" SquadLimit : begränsas av
     Team "1" --> "0..*" StandingRow : har tabellstatistik
-    
-UML-klassdiagrammet visar hur klasserna i Sportstatistik är uppbyggda och hur de hänger ihop. Det visar vilka egenskaper varje klass har och vilka relationer som finns mellan dem. Ett lag kan ha flera spelare och matcher. Varje spelare tillhör ett lag och en position. Ett lag har också en squad limit och tabellstatistik.
+
 
 ```
+UML-klassdiagrammet visar hur klasserna i Sportstatistik är uppbyggda och hur de hänger ihop. Det visar vilka egenskaper varje klass har och vilka relationer som finns mellan dem. Ett lag kan ha flera spelare och matcher. Varje spelare tillhör ett lag och en position. Ett lag har också en squad limit och tabellstatistik.
 ## Refactoring-logg
 
 Minst tre förbättringar i er egen kod, före och efter:
@@ -219,7 +219,7 @@ Vi valde att inte lägga till fler designmönster än Repository, Factory och Ob
 
 | Verktyg | Vad användes det till | Vilka filer / delar | Vad ändrades efter granskning |
 |---------|-----------------------|---------------------|-------------------------------|
-| Claude/OpenAI| Förklaringar av designmönstren Repository, Factory och Observer. Hjälp med att förstå felmeddelanden och felsöka SQL Server, Docker och databasanslutningen. Återkoppling på kodstruktur, UML-diagram och dokumentation. Även förslag på kod och förbättringar. | Data/SportstatistikContext.cs, Data/RepositoryFactory.cs, Data/IRepositoryFactory.cs, Services/SqlServerLeagueRepository.cs, Data/SportstatistikSeed.cs, UI/PositionMenu.cs, Program.cs, README och GRUPP.md | Koden skrevs på egen hand med hjälp av förklaringarna och förslagen som stöd. Jag gick igenom koden, byggde projektet och testade funktionerna själv. Jag felsökte bland annat databasanslutningen, SQL Server, seedningen och relationerna mellan lag och matcher. Jag granskade även förslagen på kodförbättringar och bestämde själv vilka ändringar som passade projektet. Ändringarna gjordes och kontrollerades stegvis, och arbetet dokumenterades genom egna commits.|
+|Claude/OpenAI|Förklaringar av designmönstren Repository, Factory och Observer. Hjälp med att förstå felmeddelanden och felsöka SQL Server, Docker och databasanslutningen. Återkoppling på kodstruktur, UML-diagram och dokumentation. Även förslag på kod och förbättringar. |Data/SportstatistikContext.cs, Data/RepositoryFactory.cs, Data/IRepositoryFactory.cs, Services/SqlServerLeagueRepository.cs, Data/SportstatistikSeed.cs, UI/PositionMenu.cs, Program.cs, README och GRUPP.md |Koden skrevs på egen hand med hjälp av förklaringarna och förslagen som stöd. Vi gick igenom koden, byggde projektet och testade funktionerna själva. Vi felsökte bland annat databasanslutningen, SQL Server, seedningen och relationerna mellan lag och matcher. Vi granskade även förslagen på kodförbättringar och bestämde tillsammans vilka ändringar som passade projektet. Ändringarna gjordes och kontrollerades stegvis, och arbetet dokumenterades genom egna commits..|
 
 
 ## Tekniker
