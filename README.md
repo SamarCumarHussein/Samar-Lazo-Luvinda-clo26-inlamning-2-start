@@ -27,6 +27,7 @@ Annars går det inte!
 
 ## Gränssnittsplanen
 
+```
 === Sportstatistik ===
 1. Lista lag
 2. Lägg till lag
@@ -39,6 +40,7 @@ Annars går det inte!
 9. Positioner
 10. Truppgränser
 0. Avsluta
+```
 
 ## UML-klassdiagram
 
