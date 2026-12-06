@@ -28,9 +28,9 @@ Ett ärende per problem. Ett nytt ärende för varje nytt problem. Numrera i ord
 |----|-------|-----|-------------|---------------------------|-----------|--------|----------------|
 | P1 | 2026-12-05 | bugg | Marcus (granskare) | Tom SQL Server i Docker, satte `DB_CONNECTION`, körde `dotnet run`. Programmet kraschar direkt vid start. | Databasen skapas och seedas | Löst | Konfigurerade båda relationerna mellan Match och Team med DeleteBehavior.NoAction i SportstatistikContext. Testade med en helt ny SQL Server i Docker och en tom databas. Databasen skapades utan fel och exempeldatan lades in.|
 | P2 | 2026-12-05 | quirk | Marcus (granskare) | Startade utan `DB_CONNECTION`, och en gång när databasen inte gick att nå. Man får en lång röd stack trace. | Ett kort meddelande på svenska | Löst| Vi lade till en kontroll av `DB_CONNECTION` och en `try-catch` i `Program.cs` för att fånga upp fel som kan uppstå vid |
-| P3 | 2026-12-05 | quirk | Marcus (granskare) | Registrera match, valde lag 1 mot lag 1, fyllde i mål, datum och anteckning. Först då kom "Ett lag kan inte möta sig självt." | Felet direkt efter att man valt bortalaget | öppen | |
-| P4 | 2026-12-05 | quirk | Marcus (granskare) | Positioner, Ta bort position, valde "Övrigt". Fick frågan "Fortsätta? (j/n)", svarade j, och fick sedan veta att den inte får tas bort. | Säga nej direkt, innan frågan | öppen | |
-| P5 | 2026-12-05 | quirk | Marcus (granskare) | Ta bort position, valde "Målvakt". Meddelandet blev "Något gick fel: En standardposition kan inte tas bort." | Samma sorts varning som för "Övrigt" | öppen | |
+| P3 | 2026-12-05 | quirk | Marcus (granskare) | Registrera match, valde lag 1 mot lag 1, fyllde i mål, datum och anteckning. Först då kom "Ett lag kan inte möta sig självt." | Felet direkt efter att man valt bortalaget | Löst |Lade till en kontroll i MatchMenu efter valet av bortalag. |
+| P4 | 2026-12-05 | quirk | Marcus (granskare) | Positioner, Ta bort position, valde "Övrigt". Fick frågan "Fortsätta? (j/n)", svarade j, och fick sedan veta att den inte får tas bort. | Säga nej direkt, innan frågan | Löst | Lade till en kontroll i PositionMenu som stoppar borttagning av Övrigt före bekräftelsen.|
+| P5 | 2026-12-05 | quirk | Marcus (granskare) | Ta bort position, valde "Målvakt". Meddelandet blev "Något gick fel: En standardposition kan inte tas bort." | Samma sorts varning som för "Övrigt" | Löst | Lade till en kontroll med IsDefault i PositionMenu.|
 | P6 | 2026-12-05 | quirk | Marcus (granskare) | Ta bort match. Utskriften blev "Match uppdaterad: Match borttagen: 1". | En rad som går att läsa direkt | öppen | |
 | P7 | 2026-12-05 | quirk | Marcus (granskare) | Läste i `SquadLimitService`: vilka varningar som visats sparas bara i minnet. Efter omstart kommer samma 80 %-varning igen. | Varningen visas inte igen förrän säsongen byts (önskemål 4) | öppen | |
 | P8 | 2026-12-05 | quirk | Marcus (granskare) | Läste i `SportstatikSeed.cs`: matchdatumen räknas bakåt från dagens datum. Startar man programmet första gången i början av januari hamnar alla matcher på förra året, och tabellen för året blir tom. | Exempeldata som syns i tabellen | öppen | |
@@ -71,7 +71,7 @@ Kopiera blocket nedan för varje ärende. Fyll i så mycket som ni kan. Ett kort
 
 - **Typ:** bugg
 - **Hittad av:** Marcus (granskare)
-- **Datum:** 2026-12-05
+- **Datum:** 2026-12-06
 - **Steg för att återskapa:**
   1. Ta bort `DB_CONNECTION` från User Secrets eller stäng av SQL Server i Docker.
   2. Kör `dotnet run --project Sportstatistik-Konsol`.
@@ -81,6 +81,57 @@ Kopiera blocket nedan för varje ärende. Fyll i så mycket som ni kan. Ett kort
 - **Orsak (om ni vet den):** Felhanteringen fångade inte upp problemet på ett användarvänligt sätt.
 - **Åtgärd:** Vi lade till en kontroll av `DB_CONNECTION` och en `try-catch` i `Program.cs` för att fånga upp fel som kan uppstå vid databasanslutningen. Användaren får nu ett kort felmeddelande på svenska i stället för en lång stack trace.
 - **Verifierad av:** (Samar) Kontrollerade att programmet visar ett tydligt felmeddelande när `DB_CONNECTION` saknas eller när SQL Server inte är igång.
+- **Status:** Löst
+
+
+### **P3: Programmet upptäckte för sent om samma lag valdes som hemma- och bortalag**
+
+- **Typ:** Bugg
+- **Hittad av:** Marcus (granskare)
+- **Datum:** 2026-12-06
+- **Steg för att återskapa:**
+  1. Välj att registrera en ny match.
+  2. Välj samma lag som både hemma- och bortalag.
+  3. Fyll i mål, datum och matchanteckning.
+- **Förväntat:** Programmet visar direkt ett felmeddelande när samma lag väljs som hemma- och bortalag.
+- **Faktiskt:** Programmet väntar tills all matchinformation har fyllts i innan felet visas.
+- **Orsak:** Kontroll av att hemma- och bortalaget är olika saknades tidigt i registreringen.
+- **Åtgärd:** Vi lade till en kontroll i `MatchMenu` direkt efter att bortalaget valts. Om båda lagen har samma ID visas ett felmeddelande och registreringen avbryts.
+- **Verifierad av:** Samar. Testade att välja samma lag som hemma- och bortalag. Programmet visade felmeddelandet direkt.
+- **Status:** Löst
+
+
+### **P4: Programmet frågade om bekräftelse innan det stoppade borttagning av Övrigt**
+
+- **Typ:** Bugg
+- **Hittad av:** Marcus (granskare)
+- **Datum:** 2026-12-06
+- **Steg för att återskapa:**
+  1. Öppna menyn för positioner.
+  2. Välj att ta bort en position.
+  3. Välj positionen Övrigt.
+- **Förväntat:** Programmet visar direkt ett felmeddelande om att Övrigt inte får tas bort.
+- **Faktiskt:** Programmet frågar först om användaren vill fortsätta. Först efter bekräftelsen visas felmeddelandet.
+- **Orsak:** Kontroll av om positionen var Övrigt gjordes efter bekräftelsefrågan.
+- **Åtgärd:** Vi flyttade kontrollen i `PositionMenu` så att programmet kontrollerar om positionen heter Övrigt innan det frågar om bekräftelse. Om det är Övrigt avbryts borttagningen direkt.
+- **Verifierad av:** Samar. Testade att välja Övrigt. Programmet visade felmeddelandet direkt utan att fråga om bekräftelse.
+- **Status:** Löst
+
+
+### **P5: Programmet frågade om bekräftelse innan det stoppade borttagning av standardpositioner**
+
+- **Typ:** Bugg
+- **Hittad av:** Marcus (granskare)
+- **Datum:** 2026-12-06
+- **Steg för att återskapa:**
+  1. Öppna menyn för positioner.
+  2. Välj att ta bort en position.
+  3. Välj en standardposition, till exempel Målvakt.
+- **Förväntat:** Programmet visar direkt ett felmeddelande om att standardpositioner inte får tas bort.
+- **Faktiskt:** Programmet frågar först om användaren vill fortsätta. Därefter visas ett generellt felmeddelande.
+- **Orsak:** Kontroll av om positionen var en standardposition gjordes efter bekräftelsefrågan.
+- **Åtgärd:** Vi lade till en kontroll av `IsDefault` i `PositionMenu` innan programmet frågar om bekräftelse. Om positionen är en standardposition avbryts borttagningen direkt.
+- **Verifierad av:** Samar. Testade att välja Målvakt. Programmet visade felmeddelandet direkt utan att fråga om bekräftelse.
 - **Status:** Löst
 
 
@@ -97,7 +148,8 @@ Kopiera blocket nedan för varje ärende. Fyll i så mycket som ni kan. Ett kort
 
 ## Sammanfattning
 
-- Antal ärenden totalt: 
-- Antal lösta:
-- Antal accepterade (kvar, med motivering):
+- Antal ärenden totalt: 8
+- Antal lösta: 5
+- Antal accepterade (kvar, med motivering): 0
 - Vad tog längst tid, och vad skulle ni göra annorlunda nästa gång:
+ 
