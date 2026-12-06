@@ -27,6 +27,7 @@ Annars går det inte!
 
 ## Gränssnittsplanen
 
+![alt text](image.png)
 
 ## UML-klassdiagram
 
@@ -90,7 +91,10 @@ classDiagram
     Team "1" --> "0..*" Match : spelar borta
     Team "1" --> "0..*" SquadLimit : begränsas av
     Team "1" --> "0..*" StandingRow : har tabellstatistik
+
+
 ```
+UML-klassdiagrammet visar hur klasserna i Sportstatistik är uppbyggda och hur de hänger ihop. Det visar vilka egenskaper varje klass har och vilka relationer som finns mellan dem. Ett lag kan ha flera spelare och matcher. Varje spelare tillhör ett lag och en position. Ett lag har också en squad limit och tabellstatistik.
 
 ## Refactoring-logg
 
@@ -184,21 +188,7 @@ private void OnMatchChanged(string message)
 - Utskriften visar lagens namn istället för matchens ID.
 - Den extra utskriften togs bort för att undvika upprepning.
 
-### 4. Lagring av truppvarningar
 
-- **Problem:** Varningarna vid 80 % och 100 % sparades i minnet och kunde upprepas efter omstart.
-- **Före:** HashSet användes för att hålla koll på vilka varningar som hade visats.
-- **Efter:** HashSet togs bort och Warned80 och Warned100 lades till i SquadLimit. SquadLimitService och SqlServerLeagueRepository ändrades så att varningarna sparas i databasen.
-- **Varför blev det bättre?** Programmet kommer ihåg vilka varningar som redan har visats även efter omstart. Varningarna sparas separat för varje lag och säsong.
-- **Test:** Vi testade 80 %-varningen, startade om programmet och kontrollerade att varningen inte upprepades. Vi testade även 100 %-varningen med lyckat resultat.
-
-### 5. Korrigering av exempeldata
-
-- **Problem:** Exempelmatcherna kunde hamna på föregående år vid första uppstart i januari.
-- **Före:** Matchdatumen räknades bakåt från dagens datum.
-- **Efter:** Datumberäkningen i SportstatistikSeed ändrades så att exempelmatcherna inte kan hamna före den 1 januari under aktuellt år.
-- **Varför blev det bättre?** Exempelmatcherna tillhör aktuellt år och kan visas i årets serietabell.
-- **Test:** Vi testade mot en ny, tom databas och kontrollerade att alla sex exempelmatcher visades i årets serietabell.
 
 ## Fält och data
 
@@ -255,7 +245,7 @@ Vi valde att inte lägga till fler designmönster än Repository, Factory och Ob
 
 | Verktyg | Vad användes det till | Vilka filer / delar | Vad ändrades efter granskning |
 |---------|-----------------------|---------------------|-------------------------------|
-|Claude/OpenAI | Förklaringar av designmönstren Repository, Factory och Observer. Hjälp med att förstå felmeddelanden och felsöka SQL Server, Docker och databasanslutningen. Återkoppling på kodstruktur, UML-diagram och dokumentation. Även förslag på kod och förbättringar. | Data/SportstatistikContext.cs, Data/RepositoryFactory.cs, Data/IRepositoryFactory.cs, Services/SqlServerLeagueRepository.cs, Data/SportstatistikSeed.cs, UI/MatchMenu.cs, UI/PositionMenu.cs, Program.cs, README och GRUPP.md | Koden skrevs på egen hand med hjälp av förklaringarna och förslagen som stöd. Jag gick igenom koden, byggde projektet och testade funktionerna själv. Jag felsökte bland annat databasanslutningen, SQL Server, seedningen och relationerna mellan lag och matcher. Jag granskade även förslagen på kodförbättringar och bestämde själv vilka ändringar som passade projektet. Ändringarna gjordes och kontrollerades stegvis, och arbetet dokumenterades genom egna commits.|
+|Claude/OpenAI|Förklaringar av designmönstren Repository, Factory och Observer. Hjälp med att förstå felmeddelanden och felsöka SQL Server, Docker och databasanslutningen. Återkoppling på kodstruktur, UML-diagram och dokumentation. Även förslag på kod och förbättringar. |Data/SportstatistikContext.cs, Data/RepositoryFactory.cs, Data/IRepositoryFactory.cs, Services/SqlServerLeagueRepository.cs, Data/SportstatistikSeed.cs, UI/PositionMenu.cs, Program.cs, README och GRUPP.md |Koden skrevs på egen hand med hjälp av förklaringarna och förslagen som stöd. Vi gick igenom koden, byggde projektet och testade funktionerna själva. Vi felsökte bland annat databasanslutningen, SQL Server, seedningen och relationerna mellan lag och matcher. Vi granskade även förslagen på kodförbättringar och bestämde tillsammans vilka ändringar som passade projektet. Ändringarna gjordes och kontrollerades stegvis, och arbetet dokumenterades genom egna commits.|
 
 
 ## Tekniker
