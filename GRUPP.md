@@ -19,7 +19,7 @@
 | -----  | ---------------        |--------------------------------------                 |
 |Samar   |                        | Data & Models                                         |
 |Lazo    |                        | Observer (MatchChangeNotifier, MatchChangeLogger), MatchMenu, Program.cs, databaskoppling, README, UML-klassdiagram, testning, granskningspunkterna P6–P8 och service|                                               |
-|Luvinda |                        | Service                                               |
+|Luvinda |                        | Services (Önskemål 1, 2, 3, 4, 5)                                              |
 
 
 
