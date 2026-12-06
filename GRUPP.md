@@ -18,7 +18,7 @@
 | Namn   | Roll i gruppen         | Ansvar i koden (vilka klasser/delar)                  |
 | -----  | ---------------        |--------------------------------------                 |
 |Samar   |                        | Data & Models                                         |
-|Lazo    |                        | Service                                               |
+|Lazo    |                        | Observer (MatchChangeNotifier, MatchChangeLogger), MatchMenu, Program.cs, databaskoppling, README, UML-klassdiagram, testning, granskningspunkterna P6–P8 och service|                                               |
 |Luvinda |                        | Service                                               |
 
 
