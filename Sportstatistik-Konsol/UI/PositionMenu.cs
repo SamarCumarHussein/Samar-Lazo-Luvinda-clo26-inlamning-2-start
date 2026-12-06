@@ -40,12 +40,34 @@ public class PositionMenu
         Console.WriteLine($"Positionen \"{name}\" är tillagd.");
     }
 
+
     private void DeletePosition()
     {
         ListPositions();
         int id = ConsoleInput.ReadInt("Positionens nummer", min: 1);
 
-        if (!ConsoleInput.Confirm("Spelarna med positionen flyttas till \"Övrigt\". Fortsätta?"))
+        Position? position = _positions.GetAll()
+            .FirstOrDefault(p => p.Id == id);
+
+        if (position == null)
+        {
+            ConsoleInput.WriteWarning("Positionen hittades inte.");
+            return;
+        }
+
+        if (position.Name == "Övrigt")
+        {
+            ConsoleInput.WriteWarning("Övrigt får inte tas bort.");
+            return;
+        }
+
+        if (position.IsDefault)
+        {
+            ConsoleInput.WriteWarning("En standardposition kan inte tas bort.");
+            return;
+        }
+
+        if (!ConsoleInput.Confirm("Spelarna flyttas till Övrigt. Fortsätta?"))
         {
             Console.WriteLine("Inget togs bort.");
             return;

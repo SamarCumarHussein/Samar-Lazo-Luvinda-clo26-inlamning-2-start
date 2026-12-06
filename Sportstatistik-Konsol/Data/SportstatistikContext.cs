@@ -1,5 +1,4 @@
-﻿
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using Sportstatistik.Models;
 
 namespace Sportstatistik.Data;
@@ -21,13 +20,15 @@ public class SportstatistikContext : DbContext
         modelBuilder.Entity<Match>()
             .HasOne(m => m.HomeTeam)
             .WithMany()
-            .HasForeignKey(m => m.HomeTeamId);
+            .HasForeignKey(m => m.HomeTeamId)
+            .OnDelete(DeleteBehavior.NoAction);
 
         // Kopplar matchen till bortalaget
         modelBuilder.Entity<Match>()
             .HasOne(m => m.AwayTeam)
             .WithMany()
-            .HasForeignKey(m => m.AwayTeamId);
+            .HasForeignKey(m => m.AwayTeamId)
+          .OnDelete(DeleteBehavior.NoAction);
 
         // Ett lag kan ha en truppgräns per säsong
         modelBuilder.Entity<SquadLimit>()

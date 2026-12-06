@@ -1,198 +1,167 @@
-# Sportstatistik – Konsol
+# Inlämning 2: Grupparbete
 
-## Om projektet
+> Projektnamn: Sportstatistik
 
-Sportstatistik är ett konsolprogram för att hantera en korpserie. 
-Programmet gör det möjligt att administrera lag, spelare, matcher och serietabeller.
-Vi använder även designmönstret Observer för att kunna skicka notifieringar när en match uppdateras, exempelvis när en match registreras eller ändras.
-### Funktioner
-
-- Lista och lägga till lag.
-- Registrera och lista matcher.
-- Ta bort matcher.
-- Visa serietabell för en säsong.
-- Lägga till och lista spelare.
-- Hantera spelarpositioner.
-- Hantera truppgränser för lag och säsonger.
-
-## Tekniker
-
-- C#
-- .NET 10
-- SQL Server
-- Entity Framework Core
-- Docker
-- Git och GitHub 
-- Rider 
-- VS
+---
 
 ## Upplägg
 
 - **Gränssnitt:** Konsol
 - **Databas:** SQL Server
-- **App:** Ett konsolprogram för att hantera en korpserie med lag, spelare, matcher, tabeller, positioner och truppgränser.
+- **App:** Ett konsolbaserat system för att hantera en fotbollsliga med lag, spelare, matcher, serietabeller, spelarpositioner och truppgränser.
 
 ## Projektstruktur
 
-| Mapp/fil | Beskrivning |
-|---|---|
-| Data | Databaskontext och seedning av exempeldata |
-| Models | Klasser som beskriver projektets data |
-| Services | Affärslogik, beräkningar och tjänster |
-| UI | Konsolmenyer och användargränssnitt |
+| Mapp/fil   | Beskrivning                                 |
+|------------|-------------------------------------------- |
+| Data       | Databaskontext och seedning av exempeldata  |
+| Models     | Klasser som beskriver projektets data       |
+| Services   | Affärslogik, beräkningar och tjänster       |
+| UI         | Konsolmenyer och användargränssnitt         |
 | Program.cs | Startar programmet och kopplar ihop delarna |
 
 ## Så kör du projektet
-
 Projektet kräver .NET 10 SDK och Docker Desktop för att köra SQL Server.
 Annars går det inte!
 
-Klona projektet:
 
-```bash
-git clone https://github.com/SamarCumarHussein/Samar-Lazo-Luvinda-clo26-inlamning-2-start.git
-```
+## Gränssnittsplanen
 
-Gå till projektmappen:
-
-```bash
-cd Sportstatistik-Konsol
-```
-
-Starta SQL Server med Docker:
-
-```bash
-docker run -d --name sqlserver -e ACCEPT_EULA=Y -e MSSQL_SA_PASSWORD=<ett-starkt-lösenord> -p 1433:1433 mcr.microsoft.com/mssql/server:2022-latest
-```
-
-Installera och konfigurera User Secrets:
-
-```bash
-dotnet user-secrets init
-dotnet user-secrets set "DB_CONNECTION" "Server=localhost,1433;Database=Sportstatistik;User Id=sa;Password=<ert-lösenord>;TrustServerCertificate=True;"
-```
-
-Bygg och starta projektet:
-
-```bash
-dotnet restore
-dotnet build
-dotnet run
-```
-
-## Databas
-
-Vi valde att använda SQL Server tillsammans med Entity Framework Core för att lagra information om lag, spelare, matcher, positioner och truppgränser.
-Vi valde även SQL Server eftersom databasen hanterar relationerna mellan projektets olika entiteter.
 
 ## UML-klassdiagram
-
 ```mermaid
 classDiagram
     class Team {
-        int Id
-        string Name
-        List~Player~ Players
-    }
-
-    class Player {
-        int Id
-        int TeamId
-        string Position
-        string FirstName
+        +int Id
+        +string Name
+        +List~Player~ Players
     }
 
     class Match {
-        int Id
-        int HomeTeamId
-        Team HomeTeam
-        int AwayTeamId
-        Team AwayTeam
-        int HomeGoals
-        int AwayGoals
-        DateTime MatchDate
-        string Note
+        +int Id
+        +int HomeTeamId
+        +int AwayTeamId
+        +int HomeGoals
+        +int AwayGoals
+        +DateTime MatchDate
+        +string Note
+    }
+
+    class Player {
+        +int Id
+        +int TeamId
+        +string Position
+        +string FirstName
     }
 
     class Position {
-        int Id
-        string Name
-        bool IsDefault
+        +int Id
+        +string Name
+        +bool IsDefault
     }
 
     class SquadLimit {
-        int TeamId
-        int Season
-        int MaxPlayers
+        +int TeamId
+        +int Season
+        +int MaxPlayers
     }
 
-    class ILeagueRepository {
-        <<interface>>
+    class StandingRow {
+        +int TeamId
+        +string TeamName
+        +int Played
+        +int Won
+        +int Drawn
+        +int Lost
+        +int GoalsFor
+        +int GoalsAgainst
+        +int GoalDifference
+        +int Points
     }
 
-    class SqlServerLeagueRepository
+    Team "1" --> "0..*" Player : består av
+    Player "0..*" --> "1" Position : tilldelas
+    Team "1" --> "0..*" Match : spelar hemma
+    Team "1" --> "0..*" Match : spelar borta
+    Team "1" --> "0..*" SquadLimit : begränsas av
+    Team "1" --> "0..*" StandingRow : har tabellstatistik
 
-    class IStandingsService {
-        <<interface>>
-        +GetStandings(int season)
-    }
 
-    class StandingsService {
-        +GetStandings(int season)
-    }
-
-    class MatchChangeNotifier {
-        +MatchChanged event
-        +Notify(string message)
-    }
-
-    class MatchChangeLogger {
-        +MatchChangeLogger(MatchChangeNotifier notifier)
-    }
-
-    Team "1" --> "*" Player : Players
-    Team "1" --> "*" Match : HomeTeam
-    Team "1" --> "*" Match : AwayTeam
-
-    ILeagueRepository <|.. SqlServerLeagueRepository
-    IStandingsService <|.. StandingsService
-
-    StandingsService --> ILeagueRepository
-    MatchChangeNotifier --> MatchChangeLogger : MatchChanged
 ```
-
-Klassdiagrammet visar projektets olika klasser och hur de hänger ihp. 
-Varje klass innehåller egenskaper som beskriver vilken information den lagrar.
-
-`Id` fungerar som Primary Key (primärnyckel) och identifierar varje post unikt. 
-Foreign Keys (främmande nycklar), till exempel `TeamId` i Player och `HomeTeamId` och `AwayTeamId` i Match, kopplar ihop poster i olika tabeller.
-
-Relationerna visar exempelvis att ett lag kan ha flera spelare och matcher. 
-Uppdelningen gör koden tydligare och lättare att underhålla.
-
 ## Refactoring-logg
 
-Här redovisas minst tre förbättringar som har gjorts i projektets kod.
+Minst tre förbättringar i er egen kod, före och efter:
 
-### 1. Separering av databasåtkomst
+### 1. Rensning av Player-modellen
+- **Problem:** Modellen innehöll onödiga egenskaper.
+- **Före:** LastName, BirthDate, HairColor, HeightCm och Religion.
+```bash
+public class Player
+{
+    public int Id { get; set; }
+    public string FirstName { get; set; }
+    public string LastName { get; set; }
+    public DateTime BirthDate { get; set; }
+    public string HairColor { get; set; }
+    public int HeightCm { get; set; }
+    public string Religion { get; set; }
+```
 
-- **Problem:** Databasåtkomst och övrig logik behöver hållas åtskilda.
-- **Före:** .
-- **Efter:** Databasåtkomsten hanteras genom `ILeagueRepository` och `SqlServerLeagueRepository`.
-- **Varför blev det bättre?** Det blir lättare att underhålla och ändra databasåtkomsten utan att påverka resten av programmet.
+- **Efter:** Vi tog bort egenskaper som inte behövdes.
+```bash
+{
+    public int Id { get; set; }
+    public int TeamId { get; set; }
+    public string Position { get; set; } = "";
 
-### 2. Separering av tabellberäkningar
+    public string FirstName { get; set; } = "";
+}
+```
+- **Varför** blev det bättre? Modellen blev enklare och tydligare.
 
-- **Problem:** Beräkningar för serietabellen behöver hållas separerade från användargränssnittet.
-- **Före:** 
-- **Efter:** Beräkningarna hanteras av `StandingsService`.
-- **Varför blev det bättre?** Logiken blir lättare att testa och återanvända.
+### 2. Flytt av skapandet av repository
+
+- **Problem:** I början av projektet användes exempeldata som sparades i minnet och försvann när programmet stängdes.
+- **Före:**  Lag, spelare och matcher skapades i InMemoryLeagueRepository.
+```bash
+    {
+        AddTeam(new Team { Name = "Ummis IF" });
+        AddTeam(new Team { Name = "Bryggeriet BK" });
+        AddTeam(new Team { Name = "Kontoret FF" });
+        AddTeam(new Team { Name = "Lagret United" });
+```
+- **Efter:** Vi flyttade seed-datan till den separata klassen SportstatistikSeed.cs.
+
+```bash
+
+    public static void Seed(SportstatistikContext context)
+    {
+        if (context.Teams.Any())
+        {
+            return;
+        }
+
+        context.Teams.Add(new Team { Name = "Ummis IF" });
+        context.Teams.Add(new Team { Name = "Bryggeriet BK" });
+        context.Teams.Add(new Team { Name = "Kontoret FF" });
+        context.Teams.Add(new Team { Name = "Lagret United" });
+
+        context.SaveChanges();
+
+```
+- **Varför blev det bättre?** Program.cs blev kortare och mer lättläst. Seedningen fick ett eget ansvar och koden blev enklare att ha koll på.
 
 ### 3. Separering av matchnotifieringar
 
 - **Problem:** Information om matchändringar behöver kunna skickas till andra delar av programmet.
 - **Före:** 
+```bash
+
+```
 - **Efter:** `MatchChangeNotifier` skickar händelser och `MatchChangeLogger` lyssnar på dem.
+```bash
+
+```
 - **Varför blev det bättre?** Klasserna får tydligare ansvarsområden och blir mindre beroende av varandra.
 
 ## Fält och data
@@ -200,27 +169,32 @@ Här redovisas minst tre förbättringar som har gjorts i projektets kod.
 | Entitet | Fält | Behålls / tas bort | Motivering |
 |---|---|---|---|
 | Team | Id | Behålls | Identifierar laget |
-| Team | Name | Behålls | Lagrar lagets namn |
-| Team | Players | Behålls | Kopplar laget till dess spelare |
+| Team | Name | Behålls | Lagrar lagets namn, som visas i tabellen och i matchlistan |
+| Team | Players | Behålls | Kopplar laget till dess spelare, så att vi kan räkna spelare mot truppgränsen |
 | Player | Id | Behålls | Identifierar spelaren |
 | Player | TeamId | Behålls | Kopplar spelaren till ett lag |
-| Player | FirstName | Behålls | Lagrar spelarens förnamn |
-| Player | Position | Behålls | Lagrar spelarens position |
+| Player | FirstName | Behålls | Lagrar spelarens förnamn, som visas i spelarlistan |
+| Player | Position | Behålls | Lagrar spelarens position som positionens namn. Vid borttagning av en position flyttas spelarna till "Övrigt" |
+| Player | LastName | Tas bort | Programmet visar bara förnamn, så efternamn behövs inte |
+| Player | BirthDate | Tas bort | Ålder används inte i någon funktion |
+| Player | HairColor | Tas bort | Används inte av programmet |
+| Player | HeightCm | Tas bort | Används inte av programmet |
+| Player | Religion | Tas bort | Används inte av programmet, och är en känslig personuppgift som vi inte ska spara i onödan |
 | Match | Id | Behålls | Identifierar matchen |
 | Match | HomeTeamId | Behålls | Identifierar hemmalaget |
-| Match | HomeTeam | Behålls | Referens till hemmalaget |
+| Match | HomeTeam | Behålls | Referens till hemmalaget, så att lagnamnet kan hämtas utan extra sökning |
 | Match | AwayTeamId | Behålls | Identifierar bortalaget |
-| Match | AwayTeam | Behålls | Referens till bortalaget |
-| Match | HomeGoals | Behålls | Lagrar hemmalagets mål |
-| Match | AwayGoals | Behålls | Lagrar bortalagets mål |
-| Match | MatchDate | Behålls | Anger matchdatum och säsong |
-| Match | Note | Behålls | Möjliggör en valfri kommentar |
+| Match | AwayTeam | Behålls | Referens till bortalaget, så att lagnamnet kan hämtas utan extra sökning |
+| Match | HomeGoals | Behålls | Lagrar hemmalagets mål, som behövs för resultat och tabell |
+| Match | AwayGoals | Behålls | Lagrar bortalagets mål, som behövs för resultat och tabell |
+| Match | MatchDate | Behålls | Anger matchdatum, och året avgör vilken säsong matchen hör till |
+| Match | Note | Behålls | Möjliggör en valfri kommentar till matchen |
 | Position | Id | Behålls | Identifierar positionen |
 | Position | Name | Behålls | Lagrar positionens namn |
-| Position | IsDefault | Behålls | Anger om positionen är en standardposition |
-| SquadLimit | TeamId | Behålls | Identifierar laget |
-| SquadLimit | Season | Behålls | Anger säsongen |
-| SquadLimit | MaxPlayers | Behålls | Anger lagets maximala antal spelare |
+| Position | IsDefault | Behålls | Skiljer standardpositionerna från användarens egna, så att standardpositioner inte kan tas bort |
+| SquadLimit | TeamId | Behålls | Identifierar laget, och är en del av primärnyckeln |
+| SquadLimit | Season | Behålls | Anger säsongen, och är en del av primärnyckeln |
+| SquadLimit | MaxPlayers | Behålls | Anger lagets maximala antal spelare och används för varningarna vid 80 % och 100 % |
 
 ## Designmönster
 
@@ -228,25 +202,30 @@ Här redovisas minst tre förbättringar som har gjorts i projektets kod.
 |---|---|---|
 | Repository | ILeagueRepository och SqlServerLeagueRepository | Separera databasåtkomst från övrig programlogik |
 | Observer | MatchChangeNotifier och MatchChangeLogger | Meddela när en match ändras genom händelser |
+|Factory	|IRepositoryFactory och RepositoryFactory|	Samla skapandet av databaskontexten och repositoryt på ett ställe|
 
 ### Mönster vi valt bort
 
-Vi har inte lagt till fler designmönster eftersom Repository och Observer täcker de behov vi har i projektet.
+Vi valde att inte lägga till fler designmönster än Repository, Factory och Observer. Vi bedömde att dessa mönster räckte för projektets behov. Fler mönster hade kunnat göra lösningen mer komplicerad utan att tillföra någon tydlig nytta.
 
 ## Granskning
 
-Granskning och testning:
+- Granskningsnotis: [GRANSKNINGSNOTIS.md](GRANSKNINGSNOTIS.md)
 
-Vi har inte hittat någon grupp som kan göra en granskning.
-Därför finns det inget att fylla i just nu.
 
 ## AI-deklaration
 
 | Verktyg | Vad användes det till | Vilka filer / delar | Vad ändrades efter granskning |
+|---------|-----------------------|---------------------|-------------------------------|
+|Claude/OpenAI | Förklaringar av designmönstren Repository, Factory och Observer. Hjälp med att förstå felmeddelanden och felsöka SQL Server, Docker och databasanslutningen. Återkoppling på kodstruktur, UML-diagram och dokumentation. Även förslag på kod och förbättringar. | Data/SportstatistikContext.cs, Data/RepositoryFactory.cs, Data/IRepositoryFactory.cs, Services/SqlServerLeagueRepository.cs, Data/SportstatistikSeed.cs, UI/MatchMenu.cs, UI/PositionMenu.cs, Program.cs, README och GRUPP.md | Koden skrevs på egen hand med hjälp av förklaringarna och förslagen som stöd. Jag gick igenom koden, byggde projektet och testade funktionerna själv. Jag felsökte bland annat databasanslutningen, SQL Server, seedningen och relationerna mellan lag och matcher. Jag granskade även förslagen på kodförbättringar och bestämde själv vilka ändringar som passade projektet. Ändringarna gjordes och kontrollerades stegvis, och arbetet dokumenterades genom egna commits.|
 
-## Git och samarbete
 
-Projektet har utvecklats gemensamt med Git och GitHub. 
-Ändringar har sparats genom commits och pushats till gruppens repository.
+## Tekniker
 
-Vi tre, Lazo, Samar och Luvinda har valt att använda en gemensam kanban för att organisera arbetsuppgifter och följa projektets utveckling.
+- C# / .NET 10
+- SQL Server
+- Entity Framework Core
+- Docker
+- Git och GitHub 
+- Rider 
+- VS
