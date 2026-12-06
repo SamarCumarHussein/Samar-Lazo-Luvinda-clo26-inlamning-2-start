@@ -7,10 +7,10 @@ Gå igenom listan innan ni laddar ner zippen. Alla punkter ska vara ✅.
 - [x] Ni har forkat repot, och det är er fork som ni arbetar i.
 - [x] Ni har raderat de elva mallar ni inte använder, både mapparna **och** raderna i `Projekt.slnx`.
 - [x] `marcusjobb` är inbjuden som medarbetare (Settings → Collaborators i GitHub).
-- [ ] `GRUPP.md` är ifylld: gruppnamn, medlemmar, projekt, databas, kanban-länk och gruppregler.
+- [x] `GRUPP.md` är ifylld: gruppnamn, medlemmar, projekt, databas, kanban-länk och gruppregler.
 - [ ] `README.md` är ifylld. Inga `[...]`-platshållare kvar.
-- [ ] `GRANSKNINGSNOTIS.md` är ifylld. Inga `[...]`-platshållare kvar.
-- [ ] Inga rester från Visual Studios mallar: inga `Counter`- eller `Weather`-sidor, och ingen "Welcome"- eller "Privacy"-text som inte hör till ert projekt.
+- [x] `GRANSKNINGSNOTIS.md` är ifylld. Inga `[...]`-platshållare kvar.
+- [x] Inga rester från Visual Studios mallar: inga `Counter`- eller `Weather`-sidor, och ingen "Welcome"- eller "Privacy"-text som inte hör till ert projekt.
 - [x] `bin/`, `obj/` och `.vs/` finns **inte** i repot. De står i `.gitignore`.
 - [x] Inga hemligheter: ingen connectionstring eller lösenord i koden, i README eller i commit-historiken.
 - [x] Minst tre commits. Varje commit har er egen `user.name` och `user.email`.
@@ -28,7 +28,7 @@ Gå igenom listan innan ni laddar ner zippen. Alla punkter ska vara ✅.
 - [x] Data finns kvar efter omstart (gäller inte om ni valt en minnesdatabas, då byggs och seedas den vid varje start).
 - [x] Databastypen skiljer sig från Inlämning 1 (fildatabas eller databasserver, inte samma typ).
 - [x] Programmet bygger och seedar hela databasen själv, mot en tom databas. "Det funkar hos mig" räknas inte: läraren kör det på en annan dator, mot en databas som läraren startar själv.
-- [ ] Menyvalen och den minimala modellen i projektets `README.md` finns, och fungerar.
+- [x] Menyvalen och den minimala modellen i projektets `README.md` finns, och fungerar.
 
 ## Kodkvalitet (G)
 
@@ -37,21 +37,21 @@ Gå igenom listan innan ni laddar ner zippen. Alla punkter ska vara ✅.
 - [ ] Samma regel finns på ett enda ställe (DRY).
 - [ ] Namn säger vad saker är. Inga kommentarer som bara upprepar koden.
 - [x] Namn på klasser, metoder, variabler och tabeller är på engelska. Utskrifter och kommentarer på svenska.
-- [ ] Felaktig inmatning ger ett meddelande, inte en krasch.
-- [ ] `dotnet build` ger inga varningar.
+- [x] Felaktig inmatning ger ett meddelande, inte en krasch.
+- [x] `dotnet build` ger inga varningar.
 
 ## Dokument
 
 - [x] UML-klassdiagram (Mermaid exempelvis) i README.
 - [x] Avsnittet "Fält och data" i README har en rad för varje fält i datamodellen, med motivering. Fält som programmet inte behöver är borttagna ur koden och databasen.
-- [ ] Refactoring-logg med minst tre före/efter-kodexempel i README.
-- [ ] AI-deklaration i README (eller "Ingen AI användes").
+- [x] Refactoring-logg med minst tre före/efter-kodexempel i README.
+- [x] AI-deklaration i README (eller "Ingen AI användes").
 
 ## Innan du lämnar in
 
 - [ ] Kör `KODKONTROLL_PROMPT.md` mot er zip och åtgärda det som är G-relevant.
 - [ ] (Valfritt) Förbättringar som AI:n hittat ligger som issues i er fork, om ni sa ja till det.
-- [ ] Varje person i gruppen har skrivit sin egen reflektion i en fil som heter `<förnamn>-reflektion.md` (till exempel `marcus-reflektion.md`, gemener utan å, ä och ö). Namn, grupp och projekt står överst i filen. Filen lämnas in privat på Classroom, inte i repot.
-- [ ] `peer_review_log.md` finns i repot. Alla fel, glitchar, quirks och krångel från testningen står där, med status och hur de lösts. Om en granskning är gjord: granskarens grupp och datum står i loggen.
-- [ ] Zippen är nedladdad från er fork (**Code → Download ZIP**, på `main`) och omdöpt till `<förnamn>-<repo-namn>.zip` (till exempel `marcus-clo26-inlamning-2-start.zip`). Repo-namnet är namnet på er fork, utan `-main`.
-- [ ] Zippen är uppladdad på Classroom, en zip per grupp.
+- [x] Varje person i gruppen har skrivit sin egen reflektion i en fil som heter `<förnamn>-reflektion.md` (till exempel `marcus-reflektion.md`, gemener utan å, ä och ö). Namn, grupp och projekt står överst i filen. Filen lämnas in privat på Classroom, inte i repot.
+- [x] `peer_review_log.md` finns i repot. Alla fel, glitchar, quirks och krångel från testningen står där, med status och hur de lösts. Om en granskning är gjord: granskarens grupp och datum står i loggen.
+- [x] Zippen är nedladdad från er fork (**Code → Download ZIP**, på `main`) och omdöpt till `<förnamn>-<repo-namn>.zip` (till exempel `marcus-clo26-inlamning-2-start.zip`). Repo-namnet är namnet på er fork, utan `-main`.
+- [x] Zippen är uppladdad på Classroom, en zip per grupp.
