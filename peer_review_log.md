@@ -26,8 +26,8 @@ Ett ärende per problem. Ett nytt ärende för varje nytt problem. Numrera i ord
 
 | ID | Datum | Typ | Vem hittade | Vad hände (steg för steg) | Förväntat | Status | Hur löstes det |
 |----|-------|-----|-------------|---------------------------|-----------|--------|----------------|
-| P1 | 2026-12-05 | bugg | Marcus (granskare) | Tom SQL Server i Docker, satte `DB_CONNECTION`, körde `dotnet run`. Programmet kraschar direkt vid start. | Databasen skapas och seedas | öppen | |
-| P2 | 2026-12-05 | quirk | Marcus (granskare) | Startade utan `DB_CONNECTION`, och en gång när databasen inte gick att nå. Man får en lång röd stack trace. | Ett kort meddelande på svenska | öppen | |
+| P1 | 2026-12-05 | bugg | Marcus (granskare) | Tom SQL Server i Docker, satte `DB_CONNECTION`, körde `dotnet run`. Programmet kraschar direkt vid start. | Databasen skapas och seedas | Löst |	Konfigurerade båda relationerna mellan Match och Team med DeleteBehavior.NoAction i SportstatistikContext. Testade med en helt ny SQL Server i Docker och en tom databas. Databasen skapades utan fel och exempeldatan lades in.|
+| P2 | 2026-12-05 | quirk | Marcus (granskare) | Startade utan `DB_CONNECTION`, och en gång när databasen inte gick att nå. Man får en lång röd stack trace. | Ett kort meddelande på svenska | Löst| | Vi lade till en kontroll av `DB_CONNECTION` och en `try-catch` i `Program.cs` för att fånga upp fel som kan uppstå vid |
 | P3 | 2026-12-05 | quirk | Marcus (granskare) | Registrera match, valde lag 1 mot lag 1, fyllde i mål, datum och anteckning. Först då kom "Ett lag kan inte möta sig självt." | Felet direkt efter att man valt bortalaget | öppen | |
 | P4 | 2026-12-05 | quirk | Marcus (granskare) | Positioner, Ta bort position, valde "Övrigt". Fick frågan "Fortsätta? (j/n)", svarade j, och fick sedan veta att den inte får tas bort. | Säga nej direkt, innan frågan | öppen | |
 | P5 | 2026-12-05 | quirk | Marcus (granskare) | Ta bort position, valde "Målvakt". Meddelandet blev "Något gick fel: En standardposition kan inte tas bort." | Samma sorts varning som för "Övrigt" | öppen | |
@@ -62,9 +62,27 @@ Kopiera blocket nedan för varje ärende. Fyll i så mycket som ni kan. Ett kort
 - **Orsak (om ni vet den):** jag tror att det beror på att `Match` har två kopplingar till `Team` (hemmalag och bortalag, `SportstatistikContext.cs` rad 17–27). SQL Server vill inte att båda tar bort matcher automatiskt när ett lag tas bort. Hos er fanns nog databasen redan från en tidigare körning. Då gör `EnsureCreated()` ingenting, och felet syns inte.
   Jag testade att lägga till `.OnDelete(DeleteBehavior.Restrict)` på båda relationerna i en lokal kopia. Då skapades databasen, och allt annat jag testade fungerade (se nedan). Ni bestämmer förstås själva hur ni vill lösa det.
 - **Tips för att testa själva:** byt namn på databasen i er connectionstring (till exempel `Database=SportTest1`). Då får ni en helt tom databas, precis som läraren.
-- **Åtgärd:**
-- **Verifierad av:**
-- **Status:** öppen
+- **Åtgärd:** Vi använde förslag ovan och konfigurerade båda relationerna med .OnDelete(DeleteBehavior.NoAction) i SportstatistikContext.cs.
+- **Verifierad av:** (Samar). Testade med en helt ny SQL Server i Docker och en tom databas. Databasen skapades, exempeldata lades in och matcherna fanns kvar efter omstart av programmet.
+- **Status:** Löst
+
+
+### **P2: Programmet visar ett långt felmeddelande när databasen inte kan nås**
+
+- **Typ:** bugg
+- **Hittad av:** Marcus (granskare)
+- **Datum:** 2026-12-05
+- **Steg för att återskapa:**
+  1. Ta bort `DB_CONNECTION` från User Secrets eller stäng av SQL Server i Docker.
+  2. Kör `dotnet run --project Sportstatistik-Konsol`.
+- **Förväntat:** Ett kort och tydligt felmeddelande på svenska som förklarar problemet.
+- **Faktiskt:** Programmet visar ett långt felmeddelande med en röd stack trace.
+- **Fel-meddelande (om något):** Felmeddelande om att anslutningen till databasen saknas eller inte fungerar.
+- **Orsak (om ni vet den):** Felhanteringen fångade inte upp problemet på ett användarvänligt sätt.
+- **Åtgärd:** Vi lade till en kontroll av `DB_CONNECTION` och en `try-catch` i `Program.cs` för att fånga upp fel som kan uppstå vid databasanslutningen. Användaren får nu ett kort felmeddelande på svenska i stället för en lång stack trace.
+- **Verifierad av:** (Samar) Kontrollerade att programmet visar ett tydligt felmeddelande när `DB_CONNECTION` saknas eller när SQL Server inte är igång.
+- **Status:** Löst
+
 
 ### Det här testade jag med lösningen från P1, och det fungerade
 
@@ -79,7 +97,7 @@ Kopiera blocket nedan för varje ärende. Fyll i så mycket som ni kan. Ett kort
 
 ## Sammanfattning
 
-- Antal ärenden totalt:
+- Antal ärenden totalt: 
 - Antal lösta:
 - Antal accepterade (kvar, med motivering):
 - Vad tog längst tid, och vad skulle ni göra annorlunda nästa gång:
