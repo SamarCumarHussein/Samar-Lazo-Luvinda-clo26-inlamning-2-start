@@ -90,6 +90,7 @@ classDiagram
 
 ```
 UML-klassdiagrammet visar hur klasserna i Sportstatistik är uppbyggda och hur de hänger ihop. Det visar vilka egenskaper varje klass har och vilka relationer som finns mellan dem. Ett lag kan ha flera spelare och matcher. Varje spelare tillhör ett lag och en position. Ett lag har också en squad limit och tabellstatistik.
+
 ## Refactoring-logg
 
 Minst tre förbättringar i er egen kod, före och efter:
