@@ -134,6 +134,56 @@ Kopiera blocket nedan för varje ärende. Fyll i så mycket som ni kan. Ett kort
 - **Verifierad av:** Samar. Testade att välja Målvakt. Programmet visade felmeddelandet direkt utan att fråga om bekräftelse.
 - **Status:** Löst
 
+ 
+### **P6: Otydlig utskrift vid borttagning av match**
+
+- **Typ:** quirk
+- **Hittad av:** Marcus (granskare)
+- **Datum:** 2026-12-05
+- **Steg för att återskapa:** Välj alternativ 7 i huvudmenyn och ta bort en match.
+- **Förväntat:** En rad som går att läsa direkt.
+- **Faktiskt:** Utskriften blev "Match uppdaterad: Match borttagen: 1".
+- **Fel-meddelande (om något):** Inget.
+- **Orsak (om ni vet den):** MatchChangeLogger lade till texten "Match uppdaterad" framför meddelandet.
+- **Tips för att testa själva:** Ta bort en match och kontrollera utskriften.
+- **Åtgärd:** Vi ändrade utskriften till en enkel och tydlig rad utan onödig text.
+- **Verifierad av:** Lazo 
+- **Status:** Löst
+
+
+### **P7: Truppgränsvarningar upprepades efter omstart av programmet**
+
+- **Typ:** Quirk
+- **Hittad av:** Marcus (granskare)
+- **Datum:** 2026-12-05
+- **Steg för att återskapa:**
+  1. Sätt en truppgräns för ett lag.
+  2. Lägg till spelare tills 80 %-varningen visas.
+  3. Starta om programmet.
+  4. Lägg till ytterligare en spelare utan att nå 100 %.
+- **Förväntat:** Samma varning ska inte visas igen förrän säsongen byts enligt önskemål 4.
+- **Faktiskt:** Samma 80 %-varning visades igen efter omstart.
+- **Orsak:** Varningarna sparades i HashSet i `SquadLimitService` och försvann när programmet avslutades.
+- **Åtgärd:** Vi lade till `Warned80` och `Warned100` i `SquadLimit` och ändrade `SquadLimitService` samt `SqlServerLeagueRepository` så att varningarna sparas i databasen per lag och säsong.
+- **Verifierad av:** Lazo
+- **Status:** Löst
+
+
+### **P8: Exempelmatcher kunde hamna i föregående säsong**
+
+- **Typ:** Quirk
+- **Hittad av:** Marcus (granskare)
+- **Datum:** 2026-12-05
+- **Steg för att återskapa:**
+  1. Starta programmet med en tom databas i början av januari.
+  2. Visa serietabellen för innevarande år.
+- **Förväntat:** Exempeldata ska synas i årets serietabell.
+- **Faktiskt:** Exempelmatcherna kunde hamna på föregående år och årets tabell blev tom.
+- **Orsak:** Matchdatumen räknades bakåt från dagens datum utan kontroll av årsskiftet.
+- **Åtgärd:** Vi lade till metoden `MatchDate` i `SportstatistikSeed.cs` som säkerställer att exempelmatchernas datum inte hamnar före den 1 januari innevarande år.
+- **Verifierad av:** Lazo. Bygget lyckades och serietabellen för 2026 visade alla fyra lag. Test med tom databas i början av januari återstår.
+- **Status:** Åtgärdad, fullständig verifiering återstår.
+
 
 
 
@@ -151,7 +201,7 @@ Kopiera blocket nedan för varje ärende. Fyll i så mycket som ni kan. Ett kort
 ## Sammanfattning
 
 - Antal ärenden totalt: 8
-- Antal lösta: 6
+- Antal lösta: 8
 - Antal accepterade (kvar, med motivering): 0
 - Vad tog längst tid, och vad skulle ni göra annorlunda nästa gång:
  
