@@ -21,15 +21,16 @@
 | Program.cs | Startar programmet och kopplar ihop delarna |
 
 ## Så kör du projektet
+
 Projektet kräver .NET 10 SDK och Docker Desktop för att köra SQL Server.
 Annars går det inte!
 
-
 ## Gränssnittsplanen
+
 ![alt text](image.png)
 
-
 ## UML-klassdiagram
+
 ```mermaid
 classDiagram
     class Team {
@@ -41,7 +42,9 @@ classDiagram
     class Match {
         +int Id
         +int HomeTeamId
+        +Team HomeTeam
         +int AwayTeamId
+        +Team AwayTeam
         +int HomeGoals
         +int AwayGoals
         +DateTime MatchDate
@@ -65,6 +68,8 @@ classDiagram
         +int TeamId
         +int Season
         +int MaxPlayers
+        +bool Warned80
+        +bool Warned100
     }
 
     class StandingRow {
@@ -81,7 +86,7 @@ classDiagram
     }
 
     Team "1" --> "0..*" Player : består av
-    Player "0..*" --> "1" Position : tilldelas
+    Player ..> Position : använder positionsnamn
     Team "1" --> "0..*" Match : spelar hemma
     Team "1" --> "0..*" Match : spelar borta
     Team "1" --> "0..*" SquadLimit : begränsas av
@@ -96,9 +101,11 @@ UML-klassdiagrammet visar hur klasserna i Sportstatistik är uppbyggda och hur d
 Minst tre förbättringar i er egen kod, före och efter:
 
 ### 1. Rensning av Player-modellen
+
 - **Problem:** Modellen innehöll onödiga egenskaper.
 - **Före:** LastName, BirthDate, HairColor, HeightCm och Religion.
-```bash
+
+```csharp
 public class Player
 {
     public int Id { get; set; }
@@ -108,10 +115,12 @@ public class Player
     public string HairColor { get; set; }
     public int HeightCm { get; set; }
     public string Religion { get; set; }
+}
 ```
 
 - **Efter:** Vi tog bort egenskaper som inte behövdes.
-```bash
+
+```csharp
 {
     public int Id { get; set; }
     public int TeamId { get; set; }
@@ -120,23 +129,25 @@ public class Player
     public string FirstName { get; set; } = "";
 }
 ```
+
 - **Varför** blev det bättre? Modellen blev enklare och tydligare.
 
-### 2. Flytt av skapandet av Seed
+### 2. Flytt av skapandet av repository
 
 - **Problem:** I början av projektet användes exempeldata som sparades i minnet och försvann när programmet stängdes.
-- **Före:**  Lag, spelare och matcher skapades i InMemoryLeagueRepository.
-```bash
+- **Före:** Lag, spelare och matcher skapades i InMemoryLeagueRepository.
+
+```csharp
     {
         AddTeam(new Team { Name = "Ummis IF" });
         AddTeam(new Team { Name = "Bryggeriet BK" });
         AddTeam(new Team { Name = "Kontoret FF" });
         AddTeam(new Team { Name = "Lagret United" });
 ```
+
 - **Efter:** Vi flyttade seed-datan till den separata klassen SportstatistikSeed.cs.
 
-```bash
-
+```csharp
     public static void Seed(SportstatistikContext context)
     {
         if (context.Teams.Any())
@@ -150,22 +161,34 @@ public class Player
         context.Teams.Add(new Team { Name = "Lagret United" });
 
         context.SaveChanges();
-
 ```
+
 - **Varför blev det bättre?** Program.cs blev kortare och mer lättläst. Seedningen fick ett eget ansvar och koden blev enklare att ha koll på.
 
 ### 3. Separering av matchnotifieringar
 
-- **Problem:** Information om matchändringar behöver kunna skickas till andra delar av programmet.
-- **Före:** 
-```bash
+- **Problem:** Information om matchändringar behöver kunna skickas till andra delar av programmet utan att klasserna blir för beroende av varandra.
 
-```
-- **Efter:** `MatchChangeNotifier` skickar händelser och `MatchChangeLogger` lyssnar på dem.
-```bash
+- **Före:** Matchändringar skrevs ut direkt i MatchMenu.
 
+```csharp
+Console.WriteLine("Matchen är borttagen.");
 ```
+
+- **Efter:** MatchChangeNotifier skickar händelser och MatchChangeLogger lyssnar på dem enligt Observer-mönstret.
+
+```csharp
+private void OnMatchChanged(string message)
+{
+    Console.WriteLine(message);
+}
+```
+
 - **Varför blev det bättre?** Klasserna får tydligare ansvarsområden och blir mindre beroende av varandra.
+- Utskriften visar lagens namn istället för matchens ID.
+- Den extra utskriften togs bort för att undvika upprepning.
+
+
 
 ## Fält och data
 
@@ -198,6 +221,8 @@ public class Player
 | SquadLimit | TeamId | Behålls | Identifierar laget, och är en del av primärnyckeln |
 | SquadLimit | Season | Behålls | Anger säsongen, och är en del av primärnyckeln |
 | SquadLimit | MaxPlayers | Behålls | Anger lagets maximala antal spelare och används för varningarna vid 80 % och 100 % |
+| SquadLimit | Warned80 | Behålls | Sparar om 80 %-varningen redan har visats |
+| SquadLimit | Warned100 | Behålls | Sparar om 100 %-varningen redan har visats |
 
 ## Designmönster
 
@@ -205,7 +230,7 @@ public class Player
 |---|---|---|
 | Repository | ILeagueRepository och SqlServerLeagueRepository | Separera databasåtkomst från övrig programlogik |
 | Observer | MatchChangeNotifier och MatchChangeLogger | Meddela när en match ändras genom händelser |
-|Factory	|IRepositoryFactory och RepositoryFactory|	Samla skapandet av databaskontexten och repositoryt på ett ställe|
+|Factory    |IRepositoryFactory och RepositoryFactory| Samla skapandet av databaskontexten och repositoryt på ett ställe|
 
 ### Mönster vi valt bort
 
@@ -220,7 +245,7 @@ Vi valde att inte lägga till fler designmönster än Repository, Factory och Ob
 
 | Verktyg | Vad användes det till | Vilka filer / delar | Vad ändrades efter granskning |
 |---------|-----------------------|---------------------|-------------------------------|
-|Claude/OpenAI|Förklaringar av designmönstren Repository, Factory och Observer. Hjälp med att förstå felmeddelanden och felsöka SQL Server, Docker och databasanslutningen. Återkoppling på kodstruktur, UML-diagram och dokumentation. Även förslag på kod och förbättringar. |Data/SportstatistikContext.cs, Data/RepositoryFactory.cs, Data/IRepositoryFactory.cs, Services/SqlServerLeagueRepository.cs, Data/SportstatistikSeed.cs, UI/PositionMenu.cs, Program.cs, README och GRUPP.md |Koden skrevs på egen hand med hjälp av förklaringarna och förslagen som stöd. Vi gick igenom koden, byggde projektet och testade funktionerna själva. Vi felsökte bland annat databasanslutningen, SQL Server, seedningen och relationerna mellan lag och matcher. Vi granskade även förslagen på kodförbättringar och bestämde tillsammans vilka ändringar som passade projektet. Ändringarna gjordes och kontrollerades stegvis, och arbetet dokumenterades genom egna commits..|
+|Claude/OpenAI|Förklaringar av designmönstren Repository, Factory och Observer. Hjälp med att förstå felmeddelanden och felsöka SQL Server, Docker och databasanslutningen. Återkoppling på kodstruktur, UML-diagram och dokumentation. Även förslag på kod och förbättringar. |Data/SportstatistikContext.cs, Data/RepositoryFactory.cs, Data/IRepositoryFactory.cs, Services/SqlServerLeagueRepository.cs, Data/SportstatistikSeed.cs, UI/PositionMenu.cs, Program.cs, README och GRUPP.md |Koden skrevs på egen hand med hjälp av förklaringarna och förslagen som stöd. Vi gick igenom koden, byggde projektet och testade funktionerna själva. Vi felsökte bland annat databasanslutningen, SQL Server, seedningen och relationerna mellan lag och matcher. Vi granskade även förslagen på kodförbättringar och bestämde tillsammans vilka ändringar som passade projektet. Ändringarna gjordes och kontrollerades stegvis, och arbetet dokumenterades genom egna commits.|
 
 
 ## Tekniker
@@ -229,6 +254,6 @@ Vi valde att inte lägga till fler designmönster än Repository, Factory och Ob
 - SQL Server
 - Entity Framework Core
 - Docker
-- Git och GitHub 
-- Rider 
+- Git och GitHub
+- Rider
 - VS
