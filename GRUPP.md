@@ -49,5 +49,5 @@ Skriv minst fem regler som ni faktiskt kommer att följa.
 
 ## Kanban-status vid inlämning
 
-- Antal kort i Done: 5
+- Antal kort i Done: 6
 - Antal kort kvar i Backlog: 0

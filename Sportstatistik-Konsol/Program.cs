@@ -19,13 +19,17 @@ var config = new ConfigurationBuilder()
 
 string? connectionString = config["DB_CONNECTION"];
 
+// Kontrollerar att connection string finns innan programmet försöker ansluta till databasen.
 if (string.IsNullOrWhiteSpace(connectionString))
 {
-    throw new Exception("Connection string not found.");
+    Console.WriteLine("Fel: Databasanslutningen saknas. Kontrollera DB_CONNECTION i User Secrets.");
+    return;
 }
-
-// Factory skapar databaskontexten och repositoryt.
-IRepositoryFactory factory = new RepositoryFactory();
+//Fångar upp fel som kan uppstå vid anslutning till databasen
+try
+{
+    // Factory skapar databaskontexten och repositoryt.
+    IRepositoryFactory factory = new RepositoryFactory();
 
 var (repository, context) = factory.Create(connectionString);
 
@@ -65,3 +69,9 @@ new Menu("Sportstatistik", exitLabel: "Avsluta")
     .Run();
 
 Console.WriteLine("Hej då!");
+}
+catch (Exception)
+{
+    // Den skickar meddelar om att anslutningen till databasen misslyckades.
+    Console.WriteLine("Fel: Det går inte att ansluta till databasen. Kontrollera att SQL Server är igång.");
+}
