@@ -48,7 +48,13 @@ public class MatchMenu
             return;
         }
 
-        // Ingen kontroll av att ett lag möter sig självt här: den regeln hör hemma i repository eller service.
+        // Kontrollera lagen direkt så att användaren slipper fylla i resten av matchen.
+        if (home.Id == away.Id)
+        {
+            ConsoleInput.WriteWarning("Ett lag kan inte möta sig självt.");
+            return;
+        }
+
         var match = new Match
         {
             HomeTeamId = home.Id,
