@@ -31,7 +31,7 @@ Ett ärende per problem. Ett nytt ärende för varje nytt problem. Numrera i ord
 | P3 | 2026-12-05 | quirk | Marcus (granskare) | Registrera match, valde lag 1 mot lag 1, fyllde i mål, datum och anteckning. Först då kom "Ett lag kan inte möta sig självt." | Felet direkt efter att man valt bortalaget | Löst |Lade till en kontroll i MatchMenu efter valet av bortalag. |
 | P4 | 2026-12-05 | quirk | Marcus (granskare) | Positioner, Ta bort position, valde "Övrigt". Fick frågan "Fortsätta? (j/n)", svarade j, och fick sedan veta att den inte får tas bort. | Säga nej direkt, innan frågan | Löst | Lade till en kontroll i PositionMenu som stoppar borttagning av Övrigt före bekräftelsen.|
 | P5 | 2026-12-05 | quirk | Marcus (granskare) | Ta bort position, valde "Målvakt". Meddelandet blev "Något gick fel: En standardposition kan inte tas bort." | Samma sorts varning som för "Övrigt" | Löst | Lade till en kontroll med IsDefault i PositionMenu.|
-| P6 | 2026-12-05 | quirk | Marcus (granskare) | Ta bort match. Utskriften blev "Match uppdaterad: Match borttagen: 1". | En rad som går att läsa direkt | öppen | |
+| P6 | 2026-12-05 | quirk | Marcus (granskare) | Ta bort match. Utskriften blev "Match uppdaterad: Match borttagen: 1". | En rad som går att läsa direkt |  | |
 | P7 | 2026-12-05 | quirk | Marcus (granskare) | Läste i `SquadLimitService`: vilka varningar som visats sparas bara i minnet. Efter omstart kommer samma 80 %-varning igen. | Varningen visas inte igen förrän säsongen byts (önskemål 4) | öppen | |
 | P8 | 2026-12-05 | quirk | Marcus (granskare) | Läste i `SportstatikSeed.cs`: matchdatumen räknas bakåt från dagens datum. Startar man programmet första gången i början av januari hamnar alla matcher på förra året, och tabellen för året blir tom. | Exempeldata som syns i tabellen | öppen | |
 
@@ -149,7 +149,7 @@ Kopiera blocket nedan för varje ärende. Fyll i så mycket som ni kan. Ett kort
 ## Sammanfattning
 
 - Antal ärenden totalt: 8
-- Antal lösta: 5
+- Antal lösta: 6
 - Antal accepterade (kvar, med motivering): 0
 - Vad tog längst tid, och vad skulle ni göra annorlunda nästa gång:
  

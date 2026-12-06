@@ -2,7 +2,7 @@
 
 > Fyll i det här innan ni börjar koda. Läraren använder filen för att veta vem som gjort vad.
 
-## Grupp
+## Grupp Samar-Lazo-Luvinda
 
 - **Gruppnamn:**
 - **Projekt:** Sportstatistik
@@ -17,9 +17,9 @@
 
 | Namn   | Roll i gruppen         | Ansvar i koden (vilka klasser/delar)                  |
 | -----  | ---------------        |--------------------------------------                 |
-|Samar   |                        | Klasser, context, Seed och Databasanslutning          |
-|Lazo    |                        | SquadLimitService och Observer                        |
-|Luvinda |                        | StandingsService, PositionService och ResultFormatter |
+|Samar   |                        | Data & Models                                         |
+|Lazo    |                        | Service                                               |
+|Luvinda |                        | Service                                               |
 
 
 
@@ -29,14 +29,14 @@ Skriv in varje persons git-namn exakt som det står i `git config user.name`. Sk
 
 | Namn    | Git-namn (`user.name`) | Ansvar i koden                              | Ansvar i dokument (README, GRANSKNINGSNOTIS, log) |
 |------   |----------------------- |----------------                             | ------------------------------------------------- |
-| Samar   | SamarCumarHussein      | Data & Models                               | README.md, GRUPP.md                               |
-| Lazo    | lazohussain            | Service - SquadLimit och Observer           | README.md                                         |   
-| Luvinda | Luvinda-Sanchana       | Service - Standings , Postion & Result      | GRANSKININGNOTIS.md                               |
+| Samar   | SamarCumarHussein      | Data & Models                               | README.md, GRUPP.md , peer_review_logg            |
+| Lazo    | lazohussain            | Service                                     | README.md                                         |   
+| Luvinda | Luvinda-Sanchana       | Service                                     | GRANSKININGNOTIS.md                               |
 
 ## Kanban
 
 - **Verktyg:** GitHub Projects
-- **Länk:**
+- **Länk:** https://github.com/users/SamarCumarHussein/projects/4/views/1
 - **Inbjudan till `marcusjobb` bekräftad:** [ja] ja
 
 ## Gruppregler

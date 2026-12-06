@@ -25,6 +25,35 @@ Projektet kräver .NET 10 SDK och Docker Desktop för att köra SQL Server.
 Annars går det inte!
 
 
+## Gränssnittsplanen
+HUVUDMENY
+|
+|-- Hantera lag
+|   |-- Visa lag
+|   |-- Lägg till lag
+|   |-- Ta bort lag
+|
+|-- Hantera spelare
+|   |-- Visa spelare
+|   |-- Lägg till spelare
+|   |-- Ta bort spelare
+|
+|-- Hantera matcher
+|   |-- Visa matcher
+|   |-- Registrera match
+|   |-- Ta bort match
+|
+|-- Serietabell
+|   |-- Visa aktuell tabell
+|
+|-- Hantera positioner
+|   |-- Visa positioner
+|   |-- Lägg till position
+|   |-- Ta bort position
+|
+|-- Avsluta
+
+
 ## UML-klassdiagram
 ```mermaid
 classDiagram
@@ -90,17 +119,62 @@ classDiagram
 Minst tre förbättringar i er egen kod, före och efter:
 
 ### 1. Rensning av Player-modellen
-- Problem: Modellen innehöll onödiga egenskaper.
-- Före: LastName, BirthDate, HairColor, HeightCm och Religion.
-- Efter: Vi tog bort egenskaper som inte behövdes.
-- Varför blev det bättre? Modellen blev enklare och tydligare.
+- **Problem:** Modellen innehöll onödiga egenskaper.
+- **Före:** LastName, BirthDate, HairColor, HeightCm och Religion.
+public class Player
+{
+    public int Id { get; set; }
+    public string FirstName { get; set; }
+    public string LastName { get; set; }
+    public DateTime BirthDate { get; set; }
+    public string HairColor { get; set; }
+    public int HeightCm { get; set; }
+    public string Religion { get; set; }
+}
+- **Efter:** Vi tog bort egenskaper som inte behövdes.
+public class Player
+{
+    public int Id { get; set; }
+    public int TeamId { get; set; }
+    public string Position { get; set; } = "";
+
+    public string FirstName { get; set; } = "";
+}
+- **Varför** blev det bättre? Modellen blev enklare och tydligare.
 
 ### 2. Flytt av skapandet av repository
 
-- **Problem:** `Program.cs` ansvarade för att skapa databaskontexten och repositoryt.
-- **Före:** All kod för att skapa dem låg direkt i `Program.cs`.
-- **Efter:** Vi skapade `IRepositoryFactory` och `RepositoryFactory` för att samla skapandet på ett ställe.
-- **Varför blev det bättre?** `Program.cs` blev tydligare och ansvaret bättre uppdelat.
+- **Problem:** I början av projektet användes exempeldata som sparades i minnet och försvann när programmet stängdes.
+- **Före:**  Lag, spelare och matcher skapades i InMemoryLeagueRepository.
+ private void Seed()
+    {
+        AddTeam(new Team { Name = "Ummis IF" });
+        AddTeam(new Team { Name = "Bryggeriet BK" });
+        AddTeam(new Team { Name = "Kontoret FF" });
+        AddTeam(new Team { Name = "Lagret United" });
+
+- **Efter:** Vi flyttade seed-datan till den separata klassen SportstatistikSeed.cs.
+using Sportstatistik.Models;
+
+namespace Sportstatistik.Data;
+
+public class SportstatistikSeed
+{
+    public static void Seed(SportstatistikContext context)
+    {
+        if (context.Teams.Any())
+        {
+            return;
+        }
+
+        context.Teams.Add(new Team { Name = "Ummis IF" });
+        context.Teams.Add(new Team { Name = "Bryggeriet BK" });
+        context.Teams.Add(new Team { Name = "Kontoret FF" });
+        context.Teams.Add(new Team { Name = "Lagret United" });
+
+        context.SaveChanges();
+
+- **Varför blev det bättre?** Program.cs blev kortare och mer lättläst. Seedningen fick ett eget ansvar och koden blev enklare att ha koll på.
 
 ### 3. Separering av matchnotifieringar
 
@@ -161,6 +235,8 @@ Vi valde att inte lägga till fler designmönster än Repository, Factory och Ob
 ## AI-deklaration
 
 | Verktyg | Vad användes det till | Vilka filer / delar | Vad ändrades efter granskning |
+|---------|-----------------------|---------------------|-------------------------------|
+|Claude/OpenAI | Förklaringar av designmönstren Repository, Factory och Observer. Hjälp med att förstå felmeddelanden och felsöka SQL Server, Docker och databasanslutningen. Återkoppling på kodstruktur, UML-diagram och dokumentation. Även förslag på kod och förbättringar. | Data/SportstatistikContext.cs, Data/RepositoryFactory.cs, Data/IRepositoryFactory.cs, Services/SqlServerLeagueRepository.cs, Data/SportstatistikSeed.cs, UI/MatchMenu.cs, UI/PositionMenu.cs, Program.cs, README och GRUPP.md | Koden skrevs på egen hand med hjälp av förklaringarna och förslagen som stöd. Jag gick igenom koden, byggde projektet och testade funktionerna själv. Jag felsökte bland annat databasanslutningen, SQL Server, seedningen och relationerna mellan lag och matcher. Jag granskade även förslagen på kodförbättringar och bestämde själv vilka ändringar som passade projektet. Ändringarna gjordes och kontrollerades stegvis, och arbetet dokumenterades genom egna commits.|
 
 
 ## Tekniker
