@@ -30,7 +30,7 @@ Skriv in varje persons git-namn exakt som det står i `git config user.name`. Sk
 | Namn    | Git-namn (`user.name`) | Ansvar i koden                              | Ansvar i dokument (README, GRANSKNINGSNOTIS, log) |
 |------   |----------------------- |----------------                             | ------------------------------------------------- |
 | Samar   | SamarCumarHussein      | Data & Models                               | README.md, GRUPP.md , peer_review_logg            |
-| Lazo    | lazohussain            | Service & UI                                | READMED.md  &  peer_review_logg                   |
+| Lazo    | lazohussain            | Service & UI                                | READMED.md  &  peer_review_logg &   GRUPP.md                |
 | Luvinda | Luvinda-Sanchana       | Service                                     | GRANSKININGNOTIS.md                               |
 
 ## Kanban
