@@ -27,7 +27,18 @@ Annars går det inte!
 
 ## Gränssnittsplanen
 
-![alt text](image.png)
+=== Sportstatistik ===
+1. Lista lag
+2. Lägg till lag
+3. Registrera match
+4. Visa tabell
+5. Lägg till spelare i ett lag
+6. Lista matcher
+7. Ta bort match
+8. Lista spelare i ett lag
+9. Positioner
+10. Truppgränser
+0. Avsluta
 
 ## UML-klassdiagram
 
