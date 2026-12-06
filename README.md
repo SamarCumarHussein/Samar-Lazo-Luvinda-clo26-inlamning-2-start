@@ -95,6 +95,7 @@ Minst tre förbättringar i er egen kod, före och efter:
 ### 1. Rensning av Player-modellen
 - **Problem:** Modellen innehöll onödiga egenskaper.
 - **Före:** LastName, BirthDate, HairColor, HeightCm och Religion.
+```bash
 public class Player
 {
     public int Id { get; set; }
@@ -104,9 +105,10 @@ public class Player
     public string HairColor { get; set; }
     public int HeightCm { get; set; }
     public string Religion { get; set; }
-
+```
 
 - **Efter:** Vi tog bort egenskaper som inte behövdes.
+```bash
 {
     public int Id { get; set; }
     public int TeamId { get; set; }
@@ -114,6 +116,7 @@ public class Player
 
     public string FirstName { get; set; } = "";
 }
+```
 - **Varför** blev det bättre? Modellen blev enklare och tydligare.
 
 ### 2. Flytt av skapandet av repository
