@@ -7,6 +7,8 @@ public class Team
 {
     public int Id { get; set; }
     public string Name { get; set; } = "";
+
+    // Används för kopplingen mellan laget och dess spelare i databasen.
     public List<Player> Players { get; set; } = new(); 
     
 }

@@ -31,9 +31,9 @@ Ett ärende per problem. Ett nytt ärende för varje nytt problem. Numrera i ord
 | P3 | 2026-12-05 | quirk | Marcus (granskare) | Registrera match, valde lag 1 mot lag 1, fyllde i mål, datum och anteckning. Först då kom "Ett lag kan inte möta sig självt." | Felet direkt efter att man valt bortalaget | Löst |Lade till en kontroll i MatchMenu efter valet av bortalag. |
 | P4 | 2026-12-05 | quirk | Marcus (granskare) | Positioner, Ta bort position, valde "Övrigt". Fick frågan "Fortsätta? (j/n)", svarade j, och fick sedan veta att den inte får tas bort. | Säga nej direkt, innan frågan | Löst | Lade till en kontroll i PositionMenu som stoppar borttagning av Övrigt före bekräftelsen.|
 | P5 | 2026-12-05 | quirk | Marcus (granskare) | Ta bort position, valde "Målvakt". Meddelandet blev "Något gick fel: En standardposition kan inte tas bort." | Samma sorts varning som för "Övrigt" | Löst | Lade till en kontroll med IsDefault i PositionMenu.|
-| P6 | 2026-12-05 | quirk | Marcus (granskare) | Ta bort match. Utskriften blev "Match uppdaterad: Match borttagen: 1". | En rad som går att läsa direkt |  | |
-| P7 | 2026-12-05 | quirk | Marcus (granskare) | Läste i `SquadLimitService`: vilka varningar som visats sparas bara i minnet. Efter omstart kommer samma 80 %-varning igen. | Varningen visas inte igen förrän säsongen byts (önskemål 4) | öppen | |
-| P8 | 2026-12-05 | quirk | Marcus (granskare) | Läste i `SportstatikSeed.cs`: matchdatumen räknas bakåt från dagens datum. Startar man programmet första gången i början av januari hamnar alla matcher på förra året, och tabellen för året blir tom. | Exempeldata som syns i tabellen | öppen | |
+| P6 | 2026-12-05 | quirk | Marcus (granskare) | Ta bort match. Utskriften blev "Match uppdaterad: Match borttagen: 1". | En rad som går att läsa direkt |Löst |Vi ändrade utskriften till en enkel och tydlig rad utan onödig text. |
+| P7 | 2026-12-05 | quirk | Marcus (granskare) | Läste i `SquadLimitService`: vilka varningar som visats sparas bara i minnet. Efter omstart kommer samma 80 %-varning igen. | Varningen visas inte igen förrän säsongen byts (önskemål 4) | Löst | Vi lade till `Warned80` och `Warned100` i `SquadLimit` och ändrade `SquadLimitService` samt `SqlServerLeagueRepository` så att varningarna sparas i databasen per lag och säsong. |
+| P8 | 2026-12-05 | quirk | Marcus (granskare) | Läste i `SportstatikSeed.cs`: matchdatumen räknas bakåt från dagens datum. Startar man programmet första gången i början av januari hamnar alla matcher på förra året, och tabellen för året blir tom. | Exempeldata som syns i tabellen | Löst | Vi lade till metoden `MatchDate` i `SportstatistikSeed.cs` som säkerställer att exempelmatchernas datum inte hamnar före den 1 januari innevarande år.|
 
 **Typer:**
 - **Glitch:** något som bara händer ibland.
@@ -134,6 +134,58 @@ Kopiera blocket nedan för varje ärende. Fyll i så mycket som ni kan. Ett kort
 - **Verifierad av:** Samar. Testade att välja Målvakt. Programmet visade felmeddelandet direkt utan att fråga om bekräftelse.
 - **Status:** Löst
 
+ 
+### **P6: Otydlig utskrift vid borttagning av match**
+
+- **Typ:** quirk
+- **Hittad av:** Marcus (granskare)
+- **Datum:** 2026-12-05
+- **Steg för att återskapa:** Välj alternativ 7 i huvudmenyn och ta bort en match.
+- **Förväntat:** En rad som går att läsa direkt.
+- **Faktiskt:** Utskriften blev "Match uppdaterad: Match borttagen: 1".
+- **Fel-meddelande (om något):** Inget.
+- **Orsak (om ni vet den):** MatchChangeLogger lade till texten "Match uppdaterad" framför meddelandet.
+- **Tips för att testa själva:** Ta bort en match och kontrollera utskriften.
+- **Åtgärd:** Vi ändrade utskriften till en enkel och tydlig rad utan onödig text.
+- **Verifierad av:** Lazo 
+- **Status:** Löst
+
+
+### **P7: Truppgränsvarningar upprepades efter omstart av programmet**
+
+- **Typ:** Quirk
+- **Hittad av:** Marcus (granskare)
+- **Datum:** 2026-12-05
+- **Steg för att återskapa:**
+  1. Sätt en truppgräns för ett lag.
+  2. Lägg till spelare tills 80 %-varningen visas.
+  3. Starta om programmet.
+  4. Lägg till ytterligare en spelare utan att nå 100 %.
+- **Förväntat:** Samma varning ska inte visas igen förrän säsongen byts enligt önskemål 4.
+- **Faktiskt:** Samma 80 %-varning visades igen efter omstart.
+- **Orsak:** Varningarna sparades i HashSet i `SquadLimitService` och försvann när programmet avslutades.
+- **Åtgärd:** Vi lade till `Warned80` och `Warned100` i `SquadLimit` och ändrade `SquadLimitService` samt `SqlServerLeagueRepository` så att varningarna sparas i databasen per lag och säsong.
+- **Verifierad av:** Lazo
+- **Status:** Löst
+
+
+### **P8: Exempelmatcher kunde hamna i föregående säsong**
+
+- **Typ:** Quirk
+- **Hittad av:** Marcus (granskare)
+- **Datum:** 2026-12-05
+- **Steg för att återskapa:**
+  1. Starta programmet med en tom databas i början av januari.
+  2. Visa serietabellen för innevarande år.
+- **Förväntat:** Exempeldata ska synas i årets serietabell.
+- **Faktiskt:** Exempelmatcherna kunde hamna på föregående år och årets tabell blev tom.
+- **Orsak:** Matchdatumen räknades bakåt från dagens datum utan kontroll av årsskiftet.
+- **Åtgärd:** Vi lade till metoden `MatchDate` i `SportstatistikSeed.cs` som säkerställer att exempelmatchernas datum inte hamnar före den 1 januari innevarande år.
+- **Verifierad av:** Lazo. Bygget lyckades och serietabellen för 2026 visade alla fyra lag. Test med tom databas i början av januari återstår.
+- **Status:** Åtgärdad, fullständig verifiering återstår.
+
+
+
 
 ### Det här testade jag med lösningen från P1, och det fungerade
 
@@ -149,7 +201,7 @@ Kopiera blocket nedan för varje ärende. Fyll i så mycket som ni kan. Ett kort
 ## Sammanfattning
 
 - Antal ärenden totalt: 8
-- Antal lösta: 6
+- Antal lösta: 8
 - Antal accepterade (kvar, med motivering): 0
 - Vad tog längst tid, och vad skulle ni göra annorlunda nästa gång:
  

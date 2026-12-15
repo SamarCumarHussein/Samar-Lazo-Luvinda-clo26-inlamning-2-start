@@ -70,8 +70,9 @@ new Menu("Sportstatistik", exitLabel: "Avsluta")
 
 Console.WriteLine("Hej då!");
 }
-catch (Exception)
+catch (Exception ex)
 {
     // Den skickar meddelar om att anslutningen till databasen misslyckades.
-    Console.WriteLine("Fel: Det går inte att ansluta till databasen. Kontrollera att SQL Server är igång.");
+    Console.WriteLine("Fel: Det går inte att ansluta till databasen. Kontrollera att SQL Server är igång .");
+    Console.WriteLine($"Tekniskt fel: {ex.Message}");
 }

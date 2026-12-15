@@ -18,7 +18,6 @@ public class StandingsService : IStandingsService
             t => t.Id,
             t => new StandingRow
             {
-                TeamId = t.Id,
                 TeamName = t.Name
             });
 
@@ -32,7 +31,6 @@ public class StandingsService : IStandingsService
             {
                 home = new StandingRow
                 {
-                    TeamId = match.HomeTeamId,
                     TeamName = match.HomeTeam?.Name ?? $"Lag {match.HomeTeamId}"
                 };
                 rowsByTeamId[match.HomeTeamId] = home;
@@ -42,7 +40,7 @@ public class StandingsService : IStandingsService
             {
                 away = new StandingRow
                 {
-                    TeamId = match.AwayTeamId,
+           
                     TeamName = match.AwayTeam?.Name ?? $"Lag {match.AwayTeamId}"
                 };
                 rowsByTeamId[match.AwayTeamId] = away;
