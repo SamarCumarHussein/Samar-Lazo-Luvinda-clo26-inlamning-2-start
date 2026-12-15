@@ -7,8 +7,6 @@ public class SquadLimitService : ISquadLimitService
 {
     private readonly ILeagueRepository _repository;
 
-    // Observer-event som meddelar prenumeranter när en truppgräns nås.
-    public event Action<string>? LimitThresholdReached;
 
     public SquadLimitService(ILeagueRepository repository)
     {
@@ -109,7 +107,6 @@ public class SquadLimitService : ISquadLimitService
         if (message != null)
         {
             warnings.Add(message);
-            LimitThresholdReached?.Invoke(message);
         }
 
         return warnings;
