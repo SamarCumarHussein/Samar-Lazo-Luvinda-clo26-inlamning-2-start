@@ -2,9 +2,9 @@
 
 > Fyll i det här innan ni börjar koda. Läraren använder filen för att veta vem som gjort vad.
 
-## Grupp Samar-Lazo-Luvinda
+## Grupp
 
-- **Gruppnamn:**
+- **Gruppnamn:** Samar-Lazo-Luvinda
 - **Projekt:** Sportstatistik
 - **Databas:**  SQL Server med Entity Framework Core, som körs i Docker. Vi valde SQL Server för att lära oss arbeta med en serverbaserad relationsdatabas
 - **Databastyp i Inlämning 1 (fil eller server, för varje person):** 
@@ -17,9 +17,9 @@
 
 | Namn   | Roll i gruppen         | Ansvar i koden (vilka klasser/delar)                  |
 | -----  | ---------------        |--------------------------------------                 |
-|Samar   |                        | Data & Models &  MatchMenu, & Program.cs, databaskoppling                                 |
-|Lazo    |                        | Observer (MatchChangeNotifier, MatchChangeLogger), MatchMenu, Program.cs, databaskoppling, README, UML-klassdiagram, testning, granskningspunkterna P6–P8 och services|                                               |
-|Luvinda |                        | Services (Önskemål 1, 2, 3, 4, 5)                                              |
+|Samar   |   Data & Model                | Data & Models &  MatchMenu, & Program.cs, databaskoppling                                |
+|Lazo    |   Services & UI              | Observer (MatchChangeNotifier, MatchChangeLogger), MatchMenu, Program.cs, databaskoppling, README, UML-klassdiagram, testning, granskningspunkterna P6–P8 och services|                                               |
+|Luvinda |   Servie & UI            | Services (Önskemål 1, 2, 3, 4, 5)                                              |
 
 
 
@@ -37,7 +37,7 @@ Skriv in varje persons git-namn exakt som det står i `git config user.name`. Sk
 
 - **Verktyg:** GitHub Projects
 - **Länk:** https://github.com/users/SamarCumarHussein/projects/4/views/1
-- **Inbjudan till `marcusjobb` bekräftad:** [ja] ja
+- **Inbjudan till `marcusjobb` bekräftad:** ja
 
 ## Gruppregler
 Skriv minst fem regler som ni faktiskt kommer att följa.
