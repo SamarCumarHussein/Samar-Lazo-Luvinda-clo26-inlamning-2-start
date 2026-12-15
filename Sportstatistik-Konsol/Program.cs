@@ -31,44 +31,44 @@ try
     // Factory skapar databaskontexten och repositoryt.
     IRepositoryFactory factory = new RepositoryFactory();
 
-var (repository, context) = factory.Create(connectionString);
+    var (repository, context) = factory.Create(connectionString);
 
-// Skapar databasen och lägger in exempeldata.
-context.Database.EnsureCreated();
-SportstatistikSeed.Seed(context);
+    // Skapar databasen och lägger in exempeldata.
+    context.Database.EnsureCreated();
+    SportstatistikSeed.Seed(context);
 
-// Skapar tjänster.
-IStandingsService standings = new StandingsService(repository);
-IPositionService positions = new PositionService(repository);
-ISquadLimitService squadLimits = new SquadLimitService(repository);
-IResultFormatter formatter = new ResultFormatter();
+    // Skapar tjänster.
+    IStandingsService standings = new StandingsService(repository);
+    IPositionService positions = new PositionService(repository);
+    ISquadLimitService squadLimits = new SquadLimitService(repository);
+    IResultFormatter formatter = new ResultFormatter();
 
-// Skapar menyer och Observer.
-var teamMenu = new TeamMenu(repository, positions, squadLimits);
-var notifier = new MatchChangeNotifier();
-var logger = new MatchChangeLogger(notifier);
+    // Skapar menyer och Observer.
+    var teamMenu = new TeamMenu(repository, positions, squadLimits);
+    var notifier = new MatchChangeNotifier();
+    var logger = new MatchChangeLogger(notifier);
 
-var matchMenu = new MatchMenu(repository, formatter, notifier);
-var standingsMenu = new StandingsMenu(standings, formatter);
-var positionMenu = new PositionMenu(positions);
-var squadLimitMenu = new SquadLimitMenu(squadLimits, repository);
+    var matchMenu = new MatchMenu(repository, formatter, notifier);
+    var standingsMenu = new StandingsMenu(standings, formatter);
+    var positionMenu = new PositionMenu(positions);
+    var squadLimitMenu = new SquadLimitMenu(squadLimits, repository);
 
-Console.WriteLine("Välkommen till Sportstatistik!");
+    Console.WriteLine("Välkommen till Sportstatistik!");
 
-new Menu("Sportstatistik", exitLabel: "Avsluta")
-    .Add("1", "Lista lag", teamMenu.ListTeams)
-    .Add("2", "Lägg till lag", teamMenu.AddTeam)
-    .Add("3", "Registrera match", matchMenu.RegisterMatch)
-    .Add("4", "Visa tabell", standingsMenu.ShowStandings)
-    .Add("5", "Lägg till spelare i ett lag", teamMenu.AddPlayer)
-    .Add("6", "Lista matcher", matchMenu.ListMatches)
-    .Add("7", "Ta bort match", matchMenu.DeleteMatch)
-    .Add("8", "Lista spelare i ett lag", teamMenu.ListPlayers)
-    .Add("9", "Positioner", positionMenu.Run)
-    .Add("10", "Truppgränser", squadLimitMenu.Run)
-    .Run();
+    new Menu("Sportstatistik", exitLabel: "Avsluta")
+        .Add("1", "Lista lag", teamMenu.ListTeams)
+        .Add("2", "Lägg till lag", teamMenu.AddTeam)
+        .Add("3", "Registrera match", matchMenu.RegisterMatch)
+        .Add("4", "Visa tabell", standingsMenu.ShowStandings)
+        .Add("5", "Lägg till spelare i ett lag", teamMenu.AddPlayer)
+        .Add("6", "Lista matcher", matchMenu.ListMatches)
+        .Add("7", "Ta bort match", matchMenu.DeleteMatch)
+        .Add("8", "Lista spelare i ett lag", teamMenu.ListPlayers)
+        .Add("9", "Positioner", positionMenu.Run)
+        .Add("10", "Truppgränser", squadLimitMenu.Run)
+        .Run();
 
-Console.WriteLine("Hej då!");
+    Console.WriteLine("Hej då!");
 }
 catch (Exception ex)
 {
