@@ -196,8 +196,7 @@ private void OnMatchChanged(string message)
 |---|---|---|---|
 | Team | Id | Behålls | Identifierar laget |
 | Team | Name | Behålls | Lagrar lagets namn, som visas i tabellen och i matchlistan |
-| Team | Players | Behålls | Kopplar laget till dess spelare, så att vi kan räkna spelare mot truppgränsen |
-| Player | Id | Behålls | Identifierar spelaren |
+| Team | Players | Behålls | Används av Entity Framework Core för att skapa relationen mellan lag och spelare med TeamId som främmande nyckel || Player | Id | Behålls | Identifierar spelaren |
 | Player | TeamId | Behålls | Kopplar spelaren till ett lag |
 | Player | FirstName | Behålls | Lagrar spelarens förnamn, som visas i spelarlistan |
 | Player | Position | Behålls | Lagrar spelarens position som positionens namn. Vid borttagning av en position flyttas spelarna till "Övrigt" |

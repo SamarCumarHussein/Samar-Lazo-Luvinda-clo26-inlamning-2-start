@@ -1,3 +1,4 @@
+
 namespace Sportstatistik.UI;
 
 /// <summary>
@@ -57,10 +58,6 @@ public class Menu
         try
         {
             action();
-        }
-        catch (NotImplementedException)
-        {
-            ConsoleInput.WriteWarning("Inte implementerat ännu. Den här funktionen ska ni bygga.");
         }
         catch (ArgumentException ex)
         {

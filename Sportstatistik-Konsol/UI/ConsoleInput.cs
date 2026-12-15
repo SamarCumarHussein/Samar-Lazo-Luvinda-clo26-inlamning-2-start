@@ -1,3 +1,4 @@
+
 using System.Globalization;
 
 namespace Sportstatistik.UI;
@@ -39,20 +40,6 @@ public static class ConsoleInput
                 return value;
             }
             WriteWarning($"Skriv ett heltal mellan {min} och {max}.");
-        }
-    }
-
-    public static decimal ReadDecimal(string prompt, decimal min = decimal.MinValue)
-    {
-        while (true)
-        {
-            // Både "2,5" och "2.5" godkänns.
-            string text = ReadText(prompt).Replace('.', ',');
-            if (decimal.TryParse(text, NumberStyles.Number, Swedish, out decimal value) && value >= min)
-            {
-                return value;
-            }
-            WriteWarning("Skriv ett tal, till exempel 2,5.");
         }
     }
 

@@ -65,9 +65,6 @@ public class MatchMenu
             Note = ConsoleInput.ReadText("Anteckning (valfri)")
         };
 
-        // Du behöver bygga ut detta mer: fråga efter datum (ConsoleInput.ReadDate) och en valfri
-        // anteckning när modellen Match har de fälten.
-
         _repository.AddMatch(match);
         _notifier.Notify($"Match registrerad: {home.Name} mot {away.Name}");
 
@@ -86,7 +83,7 @@ public class MatchMenu
         foreach (Match match in matches.OrderBy(m => m.MatchDate))
         {
             string noteText = string.IsNullOrWhiteSpace(match.Note) ? "" : $" ({match.Note})";
-            Console.WriteLine($"{match.Id}. [{match.MatchDate:yyyy-MM-dd}] {TeamName(match.HomeTeamId)} mot {TeamName(match.AwayTeamId)}, " +
+            Console.WriteLine($"{match.Id}. [{match.MatchDate:yyyy-MM-dd}] {match.HomeTeam.Name} mot {match.AwayTeam.Name}, " +
                               $"{_formatter.FormatResult(match.HomeGoals, match.AwayGoals)}{noteText}");
         }
     }
@@ -109,7 +106,8 @@ public class MatchMenu
             return;
         }
         _repository.DeleteMatch(match.Id);
-        _notifier.Notify($"Match borttagen: {TeamName(match.HomeTeamId)} mot {TeamName(match.AwayTeamId)}"); }
+        _notifier.Notify($"Match borttagen: {TeamName(match.HomeTeamId)} mot {TeamName(match.AwayTeamId)}");
+    }
 
     private Team? AskForTeam(string prompt)
     {
