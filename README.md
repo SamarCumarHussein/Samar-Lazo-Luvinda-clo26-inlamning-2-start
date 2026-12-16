@@ -10,7 +10,7 @@
 - **Databas:** SQL Server
 - **App:** Ett konsolbaserat system för att hantera en fotbollsliga med lag, spelare, matcher, serietabeller, spelarpositioner och truppgränser.
 
-## Projektstruktur
+## Projektstrukturgit pull --no-rebase
 
 | Mapp/fil   | Beskrivning                                 |
 |------------|-------------------------------------------- |
